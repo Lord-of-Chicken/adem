@@ -11,63 +11,53 @@
 {% block head %}
     {{ parent() }}
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "{{ site_brand.title }}",
-        "url": "{{ app.request.schemeAndHttpHost }}",
-        "description": "{{ 'home.subtitle'|trans }}",
-        "inLanguage": "{{ app.request.locale }}"
-    }
+    {{ {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        'name': site_brand.title,
+        'url': app.request.schemeAndHttpHost,
+        'description': 'home.subtitle'|trans,
+        'inLanguage': app.request.locale
+    }|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_HEX_TAG'))|raw }}
     </script>
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "{{ site_brand.title }}",
-        "url": "{{ app.request.schemeAndHttpHost }}",
-        "description": "{{ 'home.subtitle'|trans }}",
-        "logo": "{{ absolute_url(asset(site_brand.logo_asset)) }}",
-        "sameAs": [
-            "https://www.facebook.com/ruelledadem",
-            "https://twitter.com/ruelledadem",
-            "https://www.instagram.com/ruelledadem"
+    {{ {
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        'name': site_brand.title,
+        'url': app.request.schemeAndHttpHost,
+        'description': 'home.subtitle'|trans,
+        'logo': absolute_url(asset(site_brand.logo_asset)),
+        'sameAs': [
+            'https://www.facebook.com/ruelledadem',
+            'https://twitter.com/ruelledadem',
+            'https://www.instagram.com/ruelledadem'
         ],
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Bruxelles",
-            "addressCountry": "BE"
-        },
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "contactType": "customer service",
-            "email": "info@ruelledadem.com"
-        }
-    }
+        'address': { '@type': 'PostalAddress', 'addressLocality': 'Bruxelles', 'addressCountry': 'BE' },
+        'contactPoint': { '@type': 'ContactPoint', 'contactType': 'customer service', 'email': 'info@ruelledadem.com' }
+    }|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_HEX_TAG'))|raw }}
     </script>
     {%- set _all_tiers = (tiers_standard|default([]))|merge(tiers_vip|default([])) %}
     {#- Image requise par Google (fiches marchand) : image propre au tier si fournie, sinon photo de la ruelle. -#}
     {%- set _default_product_image = 'img/ruelle/6a06be152b5069.50322489.jpg' %}
-    {%- for tier in _all_tiers %}
+    {#- Le don libre (montant choisi, prix 0) n'est pas une fiche produit. -#}
+    {%- for tier in _all_tiers|filter(t => t.id != 'free_donation') %}
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "name": {{ tier.title|json_encode()|raw }},
-        "description": {{ (tier.detail|default(tier.title))|json_encode()|raw }},
-        "image": [{{ absolute_url(asset(tier.image|default(_default_product_image)))|json_encode(constant('JSON_UNESCAPED_SLASHES'))|raw }}],
-        "brand": {
-            "@type": "Brand",
-            "name": {{ site_brand.title|json_encode()|raw }}
-        },
-        "offers": {
-            "@type": "Offer",
-            "url": "{{ app.request.schemeAndHttpHost ~ path('app_home') }}",
-            "price": "{{ tier.unit_price_eur|number_format(2, '.', '') }}",
-            "priceCurrency": "EUR",
-            "availability": "https://schema.org/InStock"
+    {{ {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        'name': tier.title,
+        'description': tier.detail|default(tier.title),
+        'image': [absolute_url(asset(tier.image|default(_default_product_image)))],
+        'brand': { '@type': 'Brand', 'name': site_brand.title },
+        'offers': {
+            '@type': 'Offer',
+            'url': app.request.schemeAndHttpHost ~ path('app_home'),
+            'price': tier.unit_price_eur|number_format(2, '.', ''),
+            'priceCurrency': 'EUR',
+            'availability': 'https://schema.org/InStock'
         }
-    }
+    }|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_HEX_TAG'))|raw }}
     </script>
     {%- endfor %}
 {% endblock %}

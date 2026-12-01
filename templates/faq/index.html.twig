@@ -22,7 +22,7 @@
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
         'mainEntity': _faq_qa
-    }|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE'))|raw }}
+    }|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_HEX_TAG'))|raw }}
     </script>
     {% include '_partials/breadcrumb_jsonld.html.twig' with { items: [
         { name: 'nav.home'|trans, url: url('app_home') },
