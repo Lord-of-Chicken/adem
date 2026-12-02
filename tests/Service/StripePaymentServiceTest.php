@@ -32,7 +32,7 @@ final class StripePaymentServiceTest extends TestCase
                 self::assertSame('post', $method);
                 self::assertStringEndsWith('/v1/checkout/sessions', $url);
                 self::assertSame('payment', $params['mode']);
-                self::assertSame(['card'], $params['payment_method_types']);
+                self::assertSame(['card'], $params['allowed_payment_method_types']);
                 self::assertSame('person@example.test', $params['customer_email']);
                 self::assertSame('https://example.test/success', $params['success_url']);
                 self::assertSame('https://example.test/cancel', $params['cancel_url']);
