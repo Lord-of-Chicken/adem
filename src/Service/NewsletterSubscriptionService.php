@@ -10,6 +10,7 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -60,7 +61,7 @@ final readonly class NewsletterSubscriptionService
             );
 
             $message = (new Email())
-                ->from($this->senderEmail)
+                ->from(new Address($this->senderEmail, 'Ruelle d’Adem'))
                 ->to($email)
                 ->subject($this->translator->trans('newsletter.email_subject'))
                 ->text($this->translator->trans('newsletter.email_text', ['%url%' => $confirmUrl]))

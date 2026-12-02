@@ -11,6 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
@@ -67,13 +68,16 @@ final class ContactController extends AbstractController
                 }
 
                 $email = (new Email())
-                    ->from($contactEmail)
+                    ->from(new Address($contactEmail, 'Ruelle d’Adem'))
                     ->to($contactEmail)
                     ->replyTo($data['email'])
                     ->subject($translator->trans('contact.email_subject') . ' - ' . $data['name'])
                     ->text($data['name'] . ' (' . $data['email'] . '):' . "\n\n" . $data['message'])
-                    ->html('<h3>' . htmlspecialchars($data['name']) . ' (' . htmlspecialchars($data['email']) . ')</h3>' .
-                           '<p>' . nl2br(htmlspecialchars($data['message'])) . '</p>');
+                    ->html($this->renderView('emails/contact.html.twig', [
+                        'sender_name' => $data['name'],
+                        'sender_email' => $data['email'],
+                        'message' => $data['message'],
+                    ]));
 
                 $mailer->send($email);
 

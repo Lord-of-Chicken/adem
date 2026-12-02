@@ -22,7 +22,7 @@ final class PaymentReceiptEmailFactoryTest extends TestCase
             'Rue des Fleurs', 'cs_fixture', 'pi_fixture', 'ch_fixture', '08/10/2026 15:00:00 CEST', 'https://pay.stripe.com/receipts/payment/fixture'] as $value) {
             self::assertStringContainsString($value, $text);
         }
-        self::assertStringContainsString('Consulter le reçu officiel Stripe', (string) $email->getHtmlBody());
+        self::assertStringContainsString('Voir le reçu officiel Stripe', (string) $email->getHtmlBody());
     }
 
     public function testEscapesHostileCustomerAndVipContentInHtmlAndRejectsReplyToInjection(): void
@@ -34,7 +34,8 @@ final class PaymentReceiptEmailFactoryTest extends TestCase
         $email = (new PaymentReceiptEmailFactory('info@ruelledadem.com'))->create($this->order(), $receipt);
         $html = (string) $email->getHtmlBody();
         self::assertStringNotContainsString('<script>', $html);
-        self::assertStringNotContainsString('<img', $html);
+        self::assertStringNotContainsString('<img src=x', $html);
+        self::assertStringContainsString('&lt;img src=x', $html);
         self::assertStringContainsString('&lt;script&gt;', $html);
         self::assertStringContainsString('&lt;b&gt;VIP&lt;/b&gt;', $html);
         self::assertSame([], $email->getReplyTo());
