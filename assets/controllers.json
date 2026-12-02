@@ -5,15 +5,18 @@
                 "enabled": true,
                 "fetch": "eager",
                 "autoimport": {
-                    "cropperjs/dist/cropper.min.css": true,
-                    "@symfony/ux-cropperjs/dist/style.min.css": true
+                    "cropperjs/dist/cropper.min.css": false,
+                    "@symfony/ux-cropperjs/dist/style.min.css": false
                 }
             }
         },
         "@symfony/ux-turbo": {
             "turbo-core": {
                 "enabled": true,
-                "fetch": "eager"
+                "fetch": "eager",
+                "autoimport": {
+                    "@symfony/ux-turbo/dist/mercure_stream_source_element.js": true
+                }
             },
             "mercure-turbo-stream": {
                 "enabled": false,

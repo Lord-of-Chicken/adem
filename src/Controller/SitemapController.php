@@ -56,25 +56,20 @@ final class SitemapController extends AbstractController
 
         foreach ($pages as $route => $meta) {
             // Pre-compute the hreflang alternates shared by every locale variant.
-            $alternates = [];
-            foreach (self::LOCALES as $altLocale) {
-                $alternates[$altLocale] = $this->urlGenerator->generate(
+            $alternates = array_combine(self::LOCALES, array_map(
+                fn (string $altLocale): string => $this->urlGenerator->generate(
                     $route,
                     ['_locale' => $altLocale],
                     UrlGeneratorInterface::ABSOLUTE_URL,
-                );
-            }
-            $localeUrls = $alternates;
+                ),
+                self::LOCALES,
+            ));
             // x-default points to the French (default) locale.
-            $alternates['x-default'] = $this->urlGenerator->generate(
-                $route,
-                ['_locale' => 'fr'],
-                UrlGeneratorInterface::ABSOLUTE_URL,
-            );
+            $alternates['x-default'] = $alternates['fr'];
 
-            foreach ($localeUrls as $loc) {
+            foreach (self::LOCALES as $locale) {
                 $urls[] = [
-                    'loc'        => $loc,
+                    'loc'        => $alternates[$locale],
                     'priority'   => $meta['priority'],
                     'changefreq' => $meta['changefreq'],
                     'lastmod'    => $today,

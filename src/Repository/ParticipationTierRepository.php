@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
-use SortDirection;
 use App\Entity\ParticipationTier;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -33,8 +32,8 @@ class ParticipationTierRepository extends ServiceEntityRepository
         /** @var list<ParticipationTier> */
         return $this->createQueryBuilder('t')
             ->andWhere('t.active = true')
-            ->orderBy('t.sortOrder', SortDirection::Ascending)
-            ->addOrderBy('t.id', SortDirection::Ascending)
+            ->orderBy('t.sortOrder', \SortDirection::Ascending)
+            ->addOrderBy('t.id', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }
@@ -52,8 +51,8 @@ class ParticipationTierRepository extends ServiceEntityRepository
             ->andWhere('t.tierGroup = :g')
             ->andWhere('t.active = true')
             ->setParameter('g', $group)
-            ->orderBy('t.sortOrder', SortDirection::Ascending)
-            ->addOrderBy('t.id', SortDirection::Ascending)
+            ->orderBy('t.sortOrder', \SortDirection::Ascending)
+            ->addOrderBy('t.id', \SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }

@@ -10,18 +10,18 @@
 {% block head %}
     {{ parent() }}
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "AboutPage",
-        "name": "{{ 'nav.about'|trans }}",
-        "description": "{{ 'about.meta_description'|trans }}",
-        "mainEntity": {
-            "@type": "Organization",
-            "name": "{{ site_brand.title }}",
-            "description": "{{ 'home.subtitle'|trans }}",
-            "url": "{{ app.request.schemeAndHttpHost }}"
+    {{ {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        'name': 'nav.about'|trans,
+        'description': 'about.meta_description'|trans,
+        'mainEntity': {
+            '@type': 'Organization',
+            'name': site_brand.title,
+            'description': 'home.subtitle'|trans,
+            'url': app.request.schemeAndHttpHost
         }
-    }
+    }|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_HEX_TAG'))|raw }}
     </script>
     {% include '_partials/breadcrumb_jsonld.html.twig' with { items: [
         { name: 'nav.home'|trans, url: url('app_home') },
