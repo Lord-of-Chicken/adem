@@ -34,7 +34,8 @@ final class PaymentReceiptEmailFactoryTest extends TestCase
         $email = (new PaymentReceiptEmailFactory('info@ruelledadem.com'))->create($this->order(), $receipt);
         $html = (string) $email->getHtmlBody();
         self::assertStringNotContainsString('<script>', $html);
-        self::assertStringNotContainsString('<img', $html);
+        self::assertStringNotContainsString('<img src=x', $html);
+        self::assertStringContainsString('&lt;img src=x', $html);
         self::assertStringContainsString('&lt;script&gt;', $html);
         self::assertStringContainsString('&lt;b&gt;VIP&lt;/b&gt;', $html);
         self::assertSame([], $email->getReplyTo());
