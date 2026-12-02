@@ -52,7 +52,7 @@ jobs:
           echo adem > "$T/public/$M"; [ -d ~/www/public ] && echo www > ~/www/public/"$M"
           SERVI=""
           for h in https://ruelledadem.com https://www.ruelledadem.com; do
-            r=$(curl -s -m 15 "$h/$M" | head -c 10); echo "$h -> '${r}'"; SERVI="$SERVI $r"
+            r=$(curl -sL -m 15 "$h/$M" | head -c 10); echo "$h -> '${r}' ($(curl -s -o /dev/null -m 15 -w '%{http_code} -> %{redirect_url}' "$h/$M"))"; SERVI="$SERVI $r"
           done
           rm -f "$T/public/$M" ~/www/public/"$M"
           echo "=== Fichiers temporaires / de test candidats :"
@@ -70,6 +70,9 @@ jobs:
             if [ -z "$B" ] || ! gzip -t "$B" || [ "$(tar -tzf "$B" | grep -c '^www/')" -lt 100 ]; then echo "::error::sauvegarde www absente ou invalide"; ok=0; fi
             [ "$(cd "$T" && pwd -P)" = "$HOME_P/www" ] && { echo "::error::la cible EST www"; ok=0; }
             if [ $ok = 1 ]; then rm -rf ~/www && echo "~/www supprimé (sauvegarde : $B)"; else exit 1; fi
+            echo "=== Sauvegardes BDD intermédiaires du 25/11 (tests de déploiement, redondantes)"
+            for b in 083041 083145 083620 083941 084134 084532 084647; do rm -fv ~/backup-db-20261125-$b.sql.gz; done
+            ls -1 ~/backup-*
             ls -lA ~ | tail -n +2
           fi
           EOF
