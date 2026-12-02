@@ -49,7 +49,7 @@ if ($preview) {
 $dsn = $_SERVER['MAILER_DSN'] ?? $_ENV['MAILER_DSN'] ?? '';
 if ($dsn === '' || str_starts_with($dsn, 'null://')) { fwrite(STDERR, "MAILER_DSN non configuré (null) : aucun envoi possible.\n"); exit(2); }
 $p = parse_url($dsn) ?: [];
-echo "Transport : ".($p['scheme'] ?? '?')."://".($p['host'] ?? '?').(isset($p['port']) ? ':'.$p['port'] : '')." (user: ".(isset($p['user']) ? 'oui' : 'non').")\n";
+echo "Transport : ".($p['scheme'] ?? '?')."://".($p['host'] ?? '?').(isset($p['port']) ? ':'.$p['port'] : '')." (user: ".(isset($p['user']) ? '***@'.(explode('%40', $p['user'])[1] ?? explode('@', urldecode($p['user']))[1] ?? '?') : 'non').")\n";
 $transport = Transport::fromDsn($dsn);
 echo "Classe : ".$transport::class." / ".$transport."\n";
 $sent = $transport->send($email);

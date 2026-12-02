@@ -26,6 +26,13 @@ jobs:
           ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
 
+      - name: DNS mail
+        run: |
+          for t in MX TXT; do echo "== $t"; dig +short $t ruelledadem.com; done
+          echo "== DMARC"; dig +short TXT _dmarc.ruelledadem.com
+          echo "== DKIM ovh"; for s in ovhmo1 ovh ovhex default; do echo "$s: $(dig +short TXT $s._domainkey.ruelledadem.com | head -c 80)"; done
+          echo "== MX résolus"; for m in $(dig +short MX ruelledadem.com | awk '{print $2}'); do echo "$m -> $(dig +short A $m | head -1)"; done
+
       - uses: actions/checkout@v4
         with:
           sparse-checkout: scripts
