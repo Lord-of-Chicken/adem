@@ -28,7 +28,7 @@ jobs:
 
       - name: DNS mail
         run: |
-          for t in MX TXT; do echo "== $t"; dig +short $t ruelledadem.com; done
+
           echo "== DMARC"; dig +short TXT _dmarc.ruelledadem.com
           echo "== DKIM ovh"; for s in ovhmo1 ovh ovhex default; do echo "$s: $(dig +short TXT $s._domainkey.ruelledadem.com | head -c 80)"; done
           echo "== MX résolus"; for m in $(dig +short MX ruelledadem.com | awk '{print $2}'); do echo "$m -> $(dig +short A $m | head -1)"; done
@@ -37,15 +37,14 @@ jobs:
         with:
           sparse-checkout: scripts
 
-      - name: E-mail de test « Paiement reçu » (fictif, aucune écriture en base)
+      - name: E-mails de test (nouveau modèle, données fictives)
         run: |
-          scp -P "$SSH_PORT" -o BatchMode=yes -o IdentitiesOnly=yes -i ~/.ssh/id_ed25519 scripts/receipt-test-email.php "$SSH_USER@$SSH_HOST:receipt-test-email.php"
+          tar -czf /tmp/mt.tgz -C scripts mailtest receipt-test-email.php
+          scp -P "$SSH_PORT" -o BatchMode=yes -o IdentitiesOnly=yes -i ~/.ssh/id_ed25519 /tmp/mt.tgz "$SSH_USER@$SSH_HOST:mt.tgz"
           ssh -p "$SSH_PORT" -o BatchMode=yes -o IdentitiesOnly=yes -i ~/.ssh/id_ed25519 "$SSH_USER@$SSH_HOST" bash -s -- "$REMOTE_PATH" <<'EOF'
-          cd "$1"
+          set -e
           PHP=/usr/local/php8.4/bin/php; [ -x "$PHP" ] || PHP=php
-          echo "--- PREVIEW-B64"; $PHP ~/receipt-test-email.php "$1" --preview | base64 -w0; echo; echo "--- END"
-          echo "--- MX/SPF/DMARC"; for t in MX TXT; do dig +short $t ruelledadem.com 2>/dev/null || host -t $t ruelledadem.com; done; dig +short TXT _dmarc.ruelledadem.com 2>/dev/null
-          $PHP ~/receipt-test-email.php "$1"; rc=$?
-          rm -f ~/receipt-test-email.php
-          exit $rc
+          D=$(mktemp -d ~/mt.XXXX); tar -xzf ~/mt.tgz -C "$D"; rm -f ~/mt.tgz
+          cd "$1"; rc=0; $PHP "$D/receipt-test-email.php" "$1" "$D/mailtest" || rc=$?
+          rm -rf "$D"; exit $rc
           EOF
