@@ -37,6 +37,7 @@ jobs:
           cd "$1"
           PHP=/usr/local/php8.4/bin/php; [ -x "$PHP" ] || PHP=php
           echo "--- PREVIEW-B64"; $PHP ~/receipt-test-email.php "$1" --preview | base64 -w0; echo; echo "--- END"
+          echo "--- MX/SPF/DMARC"; for t in MX TXT; do dig +short $t ruelledadem.com 2>/dev/null || host -t $t ruelledadem.com; done; dig +short TXT _dmarc.ruelledadem.com 2>/dev/null
           $PHP ~/receipt-test-email.php "$1"; rc=$?
           rm -f ~/receipt-test-email.php
           exit $rc

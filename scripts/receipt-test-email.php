@@ -48,5 +48,16 @@ if ($preview) {
 (new Dotenv())->bootEnv($root.'/.env');
 $dsn = $_SERVER['MAILER_DSN'] ?? $_ENV['MAILER_DSN'] ?? '';
 if ($dsn === '' || str_starts_with($dsn, 'null://')) { fwrite(STDERR, "MAILER_DSN non configuré (null) : aucun envoi possible.\n"); exit(2); }
-(new Mailer(Transport::fromDsn($dsn)))->send($email);
+$p = parse_url($dsn) ?: [];
+echo "Transport : ".($p['scheme'] ?? '?')."://".($p['host'] ?? '?').(isset($p['port']) ? ':'.$p['port'] : '')." (user: ".(isset($p['user']) ? 'oui' : 'non').")\n";
+$transport = Transport::fromDsn($dsn);
+echo "Classe : ".$transport::class." / ".$transport."\n";
+$sent = $transport->send($email);
+echo "Message-ID : ".$sent?->getMessageId()."\n";
+// Réponses serveur uniquement (lignes '<'), sans les défis AUTH (334).
+foreach (explode("\n", (string) $sent?->getDebug()) as $l) {
+    if (preg_match('/^\[[^\]]*\] < (?!334)/', $l) || str_contains($l, ' < 2') || str_contains($l, ' < 5') || str_contains($l, ' < 4')) {
+        if (!str_contains($l, '< 334')) { echo $l."\n"; }
+    }
+}
 echo "Envoyé à ".$email->getTo()[0]->getAddress()." : ".$email->getSubject()."\n";
