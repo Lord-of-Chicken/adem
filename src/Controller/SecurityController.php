@@ -15,6 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
@@ -115,7 +116,7 @@ final class SecurityController extends AbstractController
                     /** @var string */
                     $userEmail = $user->getEmail();
                     $email = (new Email())
-                        ->from($contactEmail)
+                        ->from(new Address($contactEmail, 'Ruelle d’Adem'))
                         ->to($userEmail)
                         ->subject($translator->trans('security.email_subject'))
                         ->text($translator->trans('security.email_text', ['%url%' => $resetUrl]))

@@ -1,0 +1,15 @@
+{% extends 'emails/_layout.html.twig' %}
+{% block title %}Nouveau message de {{ sender_name }}{% endblock %}
+{% block preheader %}{{ message|length > 90 ? message|slice(0, 90) ~ '…' : message }}{% endblock %}
+{% block content %}
+<p style="margin:0 0 16px; color:#6b6773;">Reçu via le formulaire de contact du site. Réponds simplement à cet e-mail pour lui écrire.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px; border:1px solid #ebe6da; border-radius:8px;">
+  <tr><td style="padding:14px 18px; font-size:14px; line-height:1.6;">
+    <strong>{{ sender_name }}</strong><br>
+    <a href="mailto:{{ sender_email }}" style="color:#ff2d95;">{{ sender_email }}</a>
+  </td></tr>
+</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr><td style="padding:16px 18px; background-color:#f4f1ea; border-left:4px solid #ffe600; border-radius:4px; font-size:16px; line-height:1.6; color:#0d0d0f;">{{ message|nl2br }}</td></tr>
+</table>
+{% endblock %}

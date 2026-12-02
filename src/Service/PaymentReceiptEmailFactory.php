@@ -6,7 +6,10 @@ namespace App\Service;
 
 use App\Entity\Order;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
+use Twig\Environment;
+use Twig\Loader\FilesystemLoader;
 
 /** Composes the merchant notification; transport and retries belong to the sender. */
 final readonly class PaymentReceiptEmailFactory
@@ -14,7 +17,14 @@ final readonly class PaymentReceiptEmailFactory
     public function __construct(
         #[Autowire(param: 'app.contact_email')]
         private string $siteEmail,
+        private ?Environment $twig = null,
     ) {
+    }
+
+    private function twig(): Environment
+    {
+        // Outside the container (unit tests, CLI scripts) fall back to a plain loader on templates/.
+        return $this->twig ?? new Environment(new FilesystemLoader(\dirname(__DIR__, 2).'/templates'), ['strict_variables' => true]);
     }
 
     /** @param array<string, mixed> $receipt */
@@ -43,13 +53,11 @@ final readonly class PaymentReceiptEmailFactory
             'Transaction Stripe' => self::string($receipt['charge_id'] ?? null),
         ];
         $text = "Paiement confirmé — Ruelle d’Adem\n\n";
-        $html = '<h1>Paiement confirmé — Ruelle d’Adem</h1><dl>';
         foreach ($details as $label => $value) {
             $text .= $label.' : '.$value."\n";
-            $html .= '<dt>'.self::escape($label).'</dt><dd>'.self::escape($value).'</dd>';
         }
-        $html .= '</dl><h2>Participations payées</h2><ul>';
         $text .= "\nParticipations payées :\n";
+        $htmlLines = [];
         foreach ($receipt['lines'] as $line) {
             if (!is_array($line) || !is_string($line['title'] ?? null) || !is_int($line['quantity'] ?? null)
                 || !is_int($line['total_cents'] ?? null)) {
@@ -64,9 +72,14 @@ final readonly class PaymentReceiptEmailFactory
                 $description .= ' — nom VIP : '.$line['donor_name'];
             }
             $text .= '- '.$description."\n";
-            $html .= '<li>'.self::escape($description).'</li>';
+            $htmlLines[] = [
+                'title' => $line['title'],
+                'quantity' => $line['quantity'],
+                'unit' => is_int($line['unit_amount_cents'] ?? null) ? self::money($line['unit_amount_cents']) : null,
+                'total' => self::money($line['total_cents']),
+                'donor_name' => is_string($line['donor_name'] ?? null) && $line['donor_name'] !== '' ? $line['donor_name'] : null,
+            ];
         }
-        $html .= '</ul>';
         // A flat-priced tier has one billed Stripe item but may represent several
         // physical flowers. Preserve the original order quantities separately.
         $cartDescriptions = [];
@@ -81,16 +94,36 @@ final readonly class PaymentReceiptEmailFactory
         }
         if ($cartDescriptions !== []) {
             $text .= "\nDétail de la commande :\n";
-            $html .= '<h2>Détail de la commande</h2><ul>';
             foreach ($cartDescriptions as $description) {
                 $text .= '- '.$description."\n";
-                $html .= '<li>'.self::escape($description).'</li>';
             }
-            $html .= '</ul>';
         }
         $text .= "\nReçu officiel Stripe : ".$url."\n";
-        $html .= '<p><a href="'.self::escape($url).'">Consulter le reçu officiel Stripe</a></p>';
-        $email = (new Email())->from($this->siteEmail)->to($this->siteEmail)
+        $cartCompact = [];
+        foreach ($order->getCartData() as $line) {
+            if (is_array($line) && is_string($line['tier_id'] ?? null) && is_int($line['quantity'] ?? null)) {
+                $cartCompact[] = $line['tier_id'].' × '.$line['quantity'];
+            }
+        }
+        $html = $this->twig()->render('emails/payment_receipt.html.twig', [
+            'livemode' => $receipt['livemode'],
+            'amount' => self::money($amount),
+            'order_ref' => $orderId === null ? null : '#'.$orderId,
+            'paid_at' => $details['Date du paiement'],
+            'customer_name' => $details['Nom du payeur'],
+            'customer_email' => $details['Email du payeur'],
+            'customer_address' => $details['Adresse de facturation'],
+            'payment_method' => $details['Moyen de paiement'],
+            'lines' => $htmlLines,
+            'cart' => $cartCompact,
+            'receipt_url' => $url,
+            'stripe_refs' => [
+                'Session' => $details['Session Stripe'],
+                'Paiement' => $details['Paiement Stripe'],
+                'Transaction' => $details['Transaction Stripe'],
+            ],
+        ]);
+        $email = (new Email())->from(new Address($this->siteEmail, 'Ruelle d’Adem'))->to($this->siteEmail)
             ->subject(($receipt['livemode'] ? '' : '[TEST] ').'Paiement reçu — commande '.($orderId ?? 'Stripe').' — '.self::money($amount))
             ->text($text)->html($html);
         $payerEmail = $receipt['customer_email'] ?? null;
@@ -109,10 +142,5 @@ final readonly class PaymentReceiptEmailFactory
     private static function money(int $cents): string
     {
         return number_format($cents / 100, 2, ',', ' ').' EUR';
-    }
-
-    private static function escape(string $value): string
-    {
-        return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 }
