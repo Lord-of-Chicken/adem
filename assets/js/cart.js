@@ -1,7 +1,9 @@
 /**
  * Met à jour la quantité d'une ligne du panier via AJAX
  */
-window.updateCartQty = function(lineId, delta, min, max) {
+let lastQtyRequest = 0;
+
+window.updateCartQty = function(url, lineId, delta, min, max) {
     const numberSpan = document.getElementById(`number-${lineId}`);
     const displaySpan = document.getElementById(`display-qty-${lineId}`);
     const labelSpan = document.getElementById(`label-${lineId}`);
@@ -27,7 +29,11 @@ window.updateCartQty = function(lineId, delta, min, max) {
     formData.append('quantity', newQty);
     formData.append('_token', csrfToken);
 
-    fetch(`/panier/ligne/${lineId}/quantite`, {
+    // Clics rapides : seule la dernière réponse met à jour les montants
+    const requestId = ++lastQtyRequest;
+
+    // URL générée par Twig, préfixe de langue compris : sans lui, le serveur redirige et le POST est perdu
+    fetch(url, {
         method: 'POST',
         body: formData,
         headers: { 'X-Requested-With': 'XMLHttpRequest' }
@@ -37,6 +43,7 @@ window.updateCartQty = function(lineId, delta, min, max) {
         return response.json();
     })
     .then(data => {
+        if (requestId !== lastQtyRequest) return;
         if (data.success) {
             document.getElementById(`line-total-${lineId}`).textContent = data.newLineTotal;
             document.getElementById('cart-total-display').textContent = data.newTotalHtml;

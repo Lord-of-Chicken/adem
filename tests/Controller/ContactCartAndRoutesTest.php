@@ -69,6 +69,33 @@ final class ContactCartAndRoutesTest extends BackendWebTestCase
         self::assertSame([], $this->session([])->get('participation_cart_v1'));
     }
 
+    #[DataProvider('locales')]
+    public function testCartQuantityButtonsUseLocalizedEndpoint(string $locale): void
+    {
+        $this->client->setServerParameter('HTTP_ORIGIN', 'http://localhost');
+        $ajax = ['HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest'];
+        $this->client->request('POST', '/'.$locale.'/panier/ajouter', ['_token' => $this->csrf('cart_add'), 'tier_id' => 'pack_3', 'quantity' => 1], [], $ajax);
+        self::assertResponseIsSuccessful();
+
+        $crawler = $this->client->request('GET', '/'.$locale.'/panier');
+        $url = $crawler->filter('[data-controller="cart-line"]')->attr('data-cart-line-url-value');
+        self::assertIsString($url);
+        self::assertStringStartsWith('/'.$locale.'/panier/ligne/', $url);
+
+        $token = $crawler->filter('#cart-csrf-token')->attr('value');
+        $this->client->request('POST', $url, ['_token' => $token, 'quantity' => 3], [], $ajax);
+        self::assertResponseStatusCodeSame(200);
+        self::assertSame('3', trim($this->client->request('GET', '/'.$locale.'/panier')->filter('.qty-number')->text()));
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function locales(): iterable
+    {
+        yield 'fr' => ['fr'];
+        yield 'en' => ['en'];
+        yield 'nl' => ['nl'];
+    }
+
     public function testContactValidatesEscapesAndRateLimits(): void
     {
         $sent = null;

@@ -48,7 +48,7 @@
                             </div>
 
                             <div class="cart-line__actions">
-                                <div class="qty-controls" data-controller="cart-line" data-cart-line-line-id-value="{{ line.line_id }}" data-cart-line-min-qty-value="{{ tier.min_qty|default(1) }}" data-cart-line-max-qty-value="{{ tier.max_qty|default(500) }}">
+                                <div class="qty-controls" data-controller="cart-line" data-cart-line-url-value="{{ path('app_cart_quantity', { lineId: line.line_id }) }}" data-cart-line-line-id-value="{{ line.line_id }}" data-cart-line-min-qty-value="{{ tier.min_qty|default(1) }}" data-cart-line-max-qty-value="{{ tier.max_qty|default(500) }}">
                                     <button type="button" class="qty-btn"
                                             id="btn-minus-{{ line.line_id }}"
                                             data-action="cart-line#decrement"
