@@ -39,16 +39,24 @@ User-agent: Google-Extended
 User-agent: CCBot
 Allow: /
 Disallow: /admin/
-Disallow: /profile/
+Disallow: /profil
+Disallow: /*/profil
 Disallow: /connexion
+Disallow: /*/connexion
 Disallow: /inscription
+Disallow: /*/inscription
 Disallow: /reset-password
+Disallow: /*/reset-password
 Disallow: /panier
+Disallow: /*/panier
 Disallow: /checkout
+Disallow: /*/checkout
 Disallow: /payment/
+Disallow: /*/payment/
 Disallow: /api/
 Disallow: /_profiler/
 Disallow: /_error/
+Disallow: /*/locale/
 
 # =========================
 # Moteurs de recherche
@@ -67,20 +75,28 @@ Disallow: /templates/
 Disallow: /bin/
 Disallow: /.env*
 
-# Admin / users
+# Admin / users (les pages publiques sont préfixées /fr, /en, /nl)
 Disallow: /admin/
-Disallow: /profile/
+Disallow: /profil
+Disallow: /*/profil
 Disallow: /connexion
+Disallow: /*/connexion
 Disallow: /inscription
+Disallow: /*/inscription
 Disallow: /reset-password
+Disallow: /*/reset-password
 
 # Paiement / technique
 Disallow: /panier
+Disallow: /*/panier
 Disallow: /checkout
+Disallow: /*/checkout
 Disallow: /payment/
+Disallow: /*/payment/
 Disallow: /api/
 Disallow: /_profiler/
 Disallow: /_error/
+Disallow: /*/locale/
 
 # Sitemap
 Sitemap: https://www.ruelledadem.com/sitemap.xml

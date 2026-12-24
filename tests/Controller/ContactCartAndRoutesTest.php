@@ -31,6 +31,26 @@ final class ContactCartAndRoutesTest extends BackendWebTestCase
         }
     }
 
+    public function testSitemapListsOnlyFinalUrls(): void
+    {
+        $this->client->request('GET', '/sitemap.xml');
+        self::assertResponseStatusCodeSame(200);
+        $xml = $this->client->getResponse()->getContent() ?: '';
+        self::assertStringContainsString('/fr/</loc>', $xml);
+        // La racine redirige (301) : elle ne doit pas figurer comme <loc>.
+        self::assertDoesNotMatchRegularExpression('#<loc>https?://[^/<]+/</loc>#', $xml);
+        self::assertStringNotContainsString('<lastmod>', $xml);
+    }
+
+    public function testHomeExposesBrandNameForSearchEngines(): void
+    {
+        $this->client->request('GET', '/fr/');
+        self::assertResponseStatusCodeSame(200);
+        $html = $this->client->getResponse()->getContent() ?: '';
+        self::assertMatchesRegularExpression("#<title>La Ruelle d(&\#039;|')Adem — #", $html);
+        self::assertStringContainsString('"alternateName":["Ruelle d\'Adem","La ruelle d\'Adem","ruelledadem","laruelledadem"]', $html);
+    }
+
     public function testLocaleRedirectCannotLeaveCurrentHost(): void
     {
         $this->client->request('GET', '/fr/locale/en', [], [], ['HTTP_REFERER' => 'https://attacker.example/path']);

@@ -115,7 +115,7 @@ cart.clear_confirm_btn: "Vider"
 site.tagline: "Fais une fleur à Adem"
 site.construction: "SITE EN CHANTIER - TRAVAUX EN COURS"
 site.default_description: "Soutiens Adem et sa ruelle bruxelloise ! Offre des bégonias (1 € pièce), une jardinière ou une palette. Avec la formule V.I.P., ton nom s'affiche sur le site."
-home.meta_description: "Soutiens Adem et sa ruelle bruxelloise ! Offre des bégonias (1 € pièce), une jardinière ou une palette. Avec la formule V.I.P., ton nom s'affiche sur le site."
+home.meta_description: "La Ruelle d'Adem, à Uccle : soutiens Adem et sa ruelle fleurie ! Offre des bégonias (1 € pièce), une jardinière ou une palette. Avec la formule V.I.P., ton nom s'affiche sur le site."
 home.og_description: "Soutiens Adem et sa ruelle bruxelloise ! Offre des bégonias (1 € pièce), une jardinière ou une palette. Avec la formule V.I.P., ton nom s'affiche sur le site."
 
 # JavaScript translations

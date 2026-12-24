@@ -31,8 +31,6 @@ final class SitemapController extends AbstractController
     #[Route('/sitemap.xml', name: 'sitemap', defaults: ['_format' => 'xml'])]
     public function index(): Response
     {
-        $today = (new \DateTimeImmutable())->format('Y-m-d');
-
         // Public, indexable pages with recalibrated priorities.
         $pages = [
             'app_home'    => ['priority' => '1.0',  'changefreq' => 'daily'],
@@ -45,14 +43,8 @@ final class SitemapController extends AbstractController
 
         $urls = [];
 
-        // Root entry point (/) redirects to the default locale — list it once.
-        $urls[] = [
-            'loc'        => $this->urlGenerator->generate('app_root', [], UrlGeneratorInterface::ABSOLUTE_URL),
-            'priority'   => '1.0',
-            'changefreq' => 'daily',
-            'lastmod'    => $today,
-            'alternates' => [],
-        ];
+        // La racine (/) n'est pas listée : c'est une redirection 301 vers /fr/,
+        // et Search Console signale les URL redirigées présentes dans un sitemap.
 
         foreach ($pages as $route => $meta) {
             // Pre-compute the hreflang alternates shared by every locale variant.
@@ -72,7 +64,6 @@ final class SitemapController extends AbstractController
                     'loc'        => $alternates[$locale],
                     'priority'   => $meta['priority'],
                     'changefreq' => $meta['changefreq'],
-                    'lastmod'    => $today,
                     'alternates' => $alternates,
                 ];
             }

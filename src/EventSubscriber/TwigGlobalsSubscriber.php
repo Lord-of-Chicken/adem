@@ -56,6 +56,8 @@ final class TwigGlobalsSubscriber implements EventSubscriberInterface
 
         $this->twig->addGlobal('site_brand', [
             'title' => $title,
+            // Variantes du nom tapées dans les moteurs (données structurées WebSite / Organization).
+            'alternate_names' => ['Ruelle d\'Adem', 'La ruelle d\'Adem', 'ruelledadem', 'laruelledadem'],
             'tagline' => $tagline,
             'logo_asset' => $logoAsset,
             'og_image_asset' => $ogImageAsset,
