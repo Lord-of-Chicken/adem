@@ -31,7 +31,7 @@ return [
         'path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js',
     ],
     '@hotwired/turbo' => [
-        'version' => '7.3.0',
+        'version' => '8.0.23',
     ],
     'cropperjs' => [
         'version' => '1.6.2',
@@ -44,9 +44,13 @@ return [
         'path' => './assets/vendor/sortablejs/sortablejs.index.js',
     ],
     'swiper' => [
-        'version' => '12.1.4',
+        'version' => '14.5.0',
     ],
     'swiper/modules' => [
-        'version' => '12.1.4',
+        'version' => '14.5.0',
+    ],
+    'swiper/swiper-bundle.min.css' => [
+        'version' => '14.5.0',
+        'type' => 'css',
     ],
 ];

@@ -11,7 +11,7 @@
   ),
   '@hotwired/turbo' => 
   array (
-    'version' => '7.3.0',
+    'version' => '8.0.23',
     'dependencies' => 
     array (
     ),
@@ -41,7 +41,7 @@
   ),
   'swiper' => 
   array (
-    'version' => '12.1.4',
+    'version' => '14.5.0',
     'dependencies' => 
     array (
     ),
@@ -51,7 +51,17 @@
   ),
   'swiper/modules' => 
   array (
-    'version' => '12.1.4',
+    'version' => '14.5.0',
+    'dependencies' => 
+    array (
+    ),
+    'extraFiles' => 
+    array (
+    ),
+  ),
+  'swiper/swiper-bundle.min.css' => 
+  array (
+    'version' => '14.5.0',
     'dependencies' => 
     array (
     ),

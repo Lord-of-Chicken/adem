@@ -117,3 +117,6 @@ phpstan.neon
 docs/AUDIT-*
 docs/DEPLOY-OVH-*
 docs/DEV-SLIDES-*
+
+# Schéma JSON de config, régénéré par Symfony 8.2
+/config/schema.json
