@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Translation\TranslationOverrideStore;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminRoute;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
@@ -11,7 +12,6 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\Yaml\Exception\ParseException;
 use Symfony\Component\Yaml\Yaml;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -66,48 +66,49 @@ class DashboardController extends AbstractDashboardController
     }
 
     /**
-     * Displays and processes the translation file editor.
+     * Displays and processes the translation editor.
      *
-     * @param string $locale The locale to edit
-     * @param Request $request The HTTP request
-     * @param KernelInterface $kernel The kernel interface
-     * @return Response The translation editor page
+     * Changes are stored by TranslationOverrideStore in var/ (kept across
+     * deployments); the repository files under translations/ are never written.
      */
     #[AdminRoute(path: '/translations/{locale}', name: 'translations', options: ['requirements' => ['locale' => 'fr|en|nl'], 'methods' => ['GET', 'POST']])]
-    public function translations(string $locale, Request $request, KernelInterface $kernel): Response
+    public function translations(string $locale, Request $request, TranslationOverrideStore $store): Response
     {
         // Whitelist stricte des locales avant toute construction de chemin (anti path traversal)
-        if (!in_array($locale, ['fr', 'en', 'nl'], true)) {
+        if (!in_array($locale, TranslationOverrideStore::LOCALES, true)) {
             throw $this->createNotFoundException();
         }
-
-        $filePath = $kernel->getProjectDir() . '/translations/messages.' . $locale . '.yaml';
-
-        if (!is_file($filePath)) {
-            throw $this->createNotFoundException($this->translator->trans('admin.translation_file_not_found'));
-        }
-
-        $content = (string) file_get_contents($filePath);
 
         if ($request->isMethod('POST')) {
             if (!$this->isCsrfTokenValid('admin_translations_' . $locale, (string) $request->request->get('_token'))) {
                 throw $this->createAccessDeniedException($this->translator->trans('admin.csrf_invalid'));
             }
 
+            if ('reset' === $request->request->get('action')) {
+                $store->reset($locale);
+                $this->addFlash('success', $this->translator->trans('admin.translation_reset_done'));
+
+                return $this->redirectToRoute('admin_translations', ['locale' => $locale]);
+            }
+
             $newContent = (string) $request->request->get('content', '');
 
             try {
-                Yaml::parse($newContent);
+                $parsed = Yaml::parse($newContent);
+                if (!is_array($parsed)) {
+                    throw new ParseException($this->translator->trans('admin.translation_yaml_not_a_list'));
+                }
             } catch (ParseException $exception) {
                 $this->addFlash('danger', $this->translator->trans('admin.translation_yaml_error') . ' ' . $exception->getMessage());
 
                 return $this->render('admin/translations.html.twig', [
                     'selected_locale' => $locale,
                     'content' => $newContent,
+                    'override_count' => \count($store->overrides($locale)),
                 ]);
             }
 
-            file_put_contents($filePath, rtrim($newContent) . "\n");
+            $store->saveFromEditor($locale, TranslationOverrideStore::flatten($parsed));
             $this->addFlash('success', $this->translator->trans('admin.translation_saved'));
 
             return $this->redirectToRoute('admin_translations', ['locale' => $locale]);
@@ -115,7 +116,8 @@ class DashboardController extends AbstractDashboardController
 
         return $this->render('admin/translations.html.twig', [
             'selected_locale' => $locale,
-            'content' => $content,
+            'content' => $store->editorContent($locale),
+            'override_count' => \count($store->overrides($locale)),
         ]);
     }
 }
