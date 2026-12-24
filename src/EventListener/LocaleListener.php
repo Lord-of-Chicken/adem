@@ -10,8 +10,6 @@ use Symfony\Component\HttpKernel\Event\RequestEvent;
 
 class LocaleListener
 {
-    private const SUPPORTED_LOCALES = ['en', 'fr', 'nl'];
-
     public function __construct(
         private readonly string $defaultLocale = 'fr',
     ) {
@@ -30,17 +28,15 @@ class LocaleListener
             return;
         }
 
-        // Already has a locale prefix — let it through
-        if (preg_match('#^/(en|fr|nl)(/|$)#', $path)) {
+        // Already has a locale prefix: the URL is the source of truth (an /en/ page
+        // must always be served in English, for visitors and search engines alike).
+        // The choice is remembered in an existing session.
+        if (preg_match('#^/(en|fr|nl)(/|$)#', $path, $matches)) {
+            $locale = $matches[1];
+            $request->setLocale($locale);
+
             if ($request->hasPreviousSession()) {
-                /** @var string */
-                $locale = $request->getSession()->get('_locale', $this->defaultLocale);
-
-                if (!in_array($locale, self::SUPPORTED_LOCALES, true)) {
-                    $locale = $this->defaultLocale;
-                }
-
-                $request->setLocale($locale);
+                $request->getSession()->set('_locale', $locale);
             }
 
             return;

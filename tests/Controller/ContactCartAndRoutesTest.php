@@ -75,6 +75,19 @@ final class ContactCartAndRoutesTest extends BackendWebTestCase
         self::assertResponseRedirects('/fr/galerie', 301);
     }
 
+    public function testUrlPrefixWinsOverSessionLocaleAndLanguageLinksAreDirect(): void
+    {
+        // Le visiteur choisit le néerlandais, puis ouvre une adresse /en/ : la page doit être en anglais.
+        $this->client->request('GET', '/fr/locale/nl');
+        $this->client->request('GET', '/en/galerie');
+        self::assertResponseStatusCodeSame(200);
+        $html = $this->client->getResponse()->getContent() ?: '';
+        self::assertStringContainsString('<html lang="en"', $html);
+        // Liens de langue directs (pas de redirection) vers la même page.
+        self::assertStringContainsString('href="/nl/galerie"', $html);
+        self::assertStringContainsString('href="/fr/galerie"', $html);
+    }
+
     public function testCartAddConsentValidationAndQuantityFlow(): void
     {
         $this->client->setServerParameter('HTTP_ORIGIN', 'http://localhost');
