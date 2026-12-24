@@ -134,7 +134,13 @@ jobs:
           echo "PHP utilisé : $($PHP -r 'echo PHP_VERSION;') ($PHP)"
           mkdir -p var/cache var/log public/uploads
           APP_ENV=prod $PHP bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration --env=prod
-          APP_ENV=prod $PHP bin/console cache:clear --env=prod --no-debug
+          # Le site reste en ligne pendant le vidage : une requête peut écrire
+          # dans var/cache au même moment et faire échouer cache:clear. On réessaie.
+          for i in 1 2 3; do
+            if APP_ENV=prod $PHP bin/console cache:clear --env=prod --no-debug; then break; fi
+            if [ "$i" = 3 ]; then echo "cache:clear a échoué 3 fois" >&2; exit 1; fi
+            echo "cache:clear a échoué (tentative $i), nouvel essai dans 5 s"; sleep 5
+          done
           APP_ENV=prod $PHP bin/console cache:warmup --env=prod --no-debug
           echo "Déploiement terminé : $(date -u +%FT%TZ)"
           EOF
