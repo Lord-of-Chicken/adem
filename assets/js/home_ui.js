@@ -1,5 +1,15 @@
 import { showToast } from './toast.js';
 
+// Live "Total : X €" under the quantity selector (unit price × quantity).
+// Same format as the cart (ParticipationCatalog::formatEurosFromCents): "1 234,50".
+function renderTotal(id, qty) {
+    const el = document.getElementById('total-' + id);
+    const unitCents = parseInt(el?.dataset.unitCents || '', 10);
+    if (!el || Number.isNaN(unitCents)) return;
+    const [int, dec] = ((unitCents * qty) / 100).toFixed(2).split('.');
+    el.textContent = int.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ',' + dec;
+}
+
 export function updateQty(id, delta, min, max) {
     const input = document.getElementById('qty-' + id);
     const display = document.getElementById('num-' + id);
@@ -23,6 +33,7 @@ export function updateQty(id, delta, min, max) {
 
         if (btnMinus) btnMinus.disabled = (val <= min);
         if (btnPlus) btnPlus.disabled = (val >= max);
+        renderTotal(id, val);
     }
 }
 
@@ -173,6 +184,7 @@ export function addToCart(tierId, btn = null) {
                     if (label) label.textContent = label.getAttribute('data-piece-singular') || 'pièce';
                     if (btnMinus) btnMinus.disabled = true;
                     if (btnPlus) btnPlus.disabled = false;
+                    renderTotal(tierId, 1);
                 }
                 const donor = document.getElementById('donor-' + tierId);
                 if (donor) donor.value = '';
