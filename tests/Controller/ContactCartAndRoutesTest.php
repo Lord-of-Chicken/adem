@@ -47,7 +47,7 @@ final class ContactCartAndRoutesTest extends BackendWebTestCase
         $this->client->request('GET', '/fr/');
         self::assertResponseStatusCodeSame(200);
         $html = $this->client->getResponse()->getContent() ?: '';
-        self::assertMatchesRegularExpression("#<title>La Ruelle d(&\#039;|')Adem — #", $html);
+        self::assertMatchesRegularExpression("#<title>La Ruelle d(&\#039;|')Adem \| #", $html);
         self::assertStringContainsString('"alternateName":["Ruelle d\'Adem","La ruelle d\'Adem","ruelledadem","laruelledadem"]', $html);
     }
 
