@@ -32,15 +32,15 @@ final class ResetPasswordFormType extends AbstractType
                 'type' => PasswordType::class,
                 'mapped' => false,
                 'first_options' => [
-                    'label' => 'Nouveau mot de passe',
+                    'label' => 'form.new_password',
                     'attr' => ['autocomplete' => 'new-password'],
                 ],
                 'second_options' => [
-                    'label' => 'Confirmer le mot de passe',
+                    'label' => 'form.confirm_password',
                     'attr' => ['autocomplete' => 'new-password'],
                 ],
                 'constraints' => [
-                    new NotBlank(message: 'Choisis un mot de passe.'),
+                    new NotBlank(message: 'validation.password_required'),
                     new Length(min: 8, max: 4096, minMessage: 'Au moins 8 caractères.'),
                 ],
             ]);

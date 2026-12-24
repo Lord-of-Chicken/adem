@@ -1,13 +1,13 @@
 {% extends 'layout/street.html.twig' %}
 
 {#- Nom de marque en tête : c'est ce que les gens tapent (« la ruelle d'Adem », « ruelledadem »). -#}
-{% block title %}{{ site_brand.title }} — {{ 'home.title'|trans }}{% endblock %}
+{% block title %}{{ site_brand.title }} | {{ 'home.title'|trans }}{% endblock %}
 
 {% block meta_description %}{{ 'home.meta_description'|trans }}{% endblock %}
 {% block og_description %}{{ 'home.og_description'|trans }}{% endblock %}
 {% block og_image %}{{ absolute_url(asset('img/Social/og-home-preview.jpg')) }}{% endblock %}
 
-{% block og_title %}Fais une fleur à Adem | {{ site_brand.title }}{% endblock %}
+{% block og_title %}{{ site_brand.tagline }} | {{ site_brand.title }}{% endblock %}
 
 {% block head %}
     {{ parent() }}
@@ -91,8 +91,8 @@
                         {% endfor %}
                     </div>
                     <div class="swiper-pagination"></div>
-                    <div class="swiper-button-next" aria-label="Photo suivante"></div>
-                    <div class="swiper-button-prev" aria-label="Photo précédente"></div>
+                    <div class="swiper-button-next" aria-label="{{ 'a11y.next_photo'|trans }}"></div>
+                    <div class="swiper-button-prev" aria-label="{{ 'a11y.previous_photo'|trans }}"></div>
                 </div>
             {% endif %}
         </div>

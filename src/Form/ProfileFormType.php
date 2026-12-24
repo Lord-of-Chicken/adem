@@ -33,21 +33,21 @@ final class ProfileFormType extends AbstractType
     {
         $builder
             ->add('firstName', TextType::class, [
-                'label' => 'Prénom',
+                'label' => 'form.first_name',
                 'required' => false,
                 'constraints' => [
                     new Length(max: 100),
                 ],
             ])
             ->add('lastName', TextType::class, [
-                'label' => 'Nom',
+                'label' => 'form.name',
                 'required' => false,
                 'constraints' => [
                     new Length(max: 100),
                 ],
             ])
             ->add('address', TextareaType::class, [
-                'label' => 'Adresse',
+                'label' => 'form.address',
                 'required' => false,
                 'attr' => ['rows' => 3],
                 'constraints' => [
@@ -55,7 +55,7 @@ final class ProfileFormType extends AbstractType
                 ],
             ])
             ->add('email', EmailType::class, [
-                'label' => 'E-mail',
+                'label' => 'form.email',
                 'constraints' => [
                     new NotBlank(),
                     new Email(),
@@ -63,7 +63,7 @@ final class ProfileFormType extends AbstractType
                 ],
             ])
             ->add('newsletter', CheckboxType::class, [
-                'label' => 'Voulez-vous être tenu informé des événements à venir ?',
+                'label' => 'form.newsletter',
                 'required' => false,
             ]);
     }

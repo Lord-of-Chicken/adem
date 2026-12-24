@@ -1,0 +1,9 @@
+# Messages de validation des formulaires (domaine « validators »).
+validation.name_required: "Merci d'indiquer ton nom."
+validation.email_required: "Merci d'indiquer ton adresse e-mail."
+validation.email_invalid: "Merci d'indiquer une adresse e-mail valide."
+validation.message_required: "Merci d'écrire ton message."
+validation.password_required: "Choisis un mot de passe."
+validation.current_password_required: "Merci d'indiquer ton mot de passe actuel."
+validation.new_password_required: "Choisis un nouveau mot de passe."
+validation.age_required: "Tu dois avoir 16 ans ou plus pour t'inscrire."

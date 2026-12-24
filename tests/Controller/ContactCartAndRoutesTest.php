@@ -51,6 +51,20 @@ final class ContactCartAndRoutesTest extends BackendWebTestCase
         self::assertStringContainsString('"alternateName":["Ruelle d\'Adem","La ruelle d\'Adem","ruelledadem","laruelledadem"]', $html);
     }
 
+    public function testEnglishPagesHaveNoFrenchLeftovers(): void
+    {
+        $this->client->request('GET', '/en/contact');
+        self::assertResponseStatusCodeSame(200);
+        $html = $this->client->getResponse()->getContent() ?: '';
+        self::assertStringContainsString('Skip to content', $html);
+        self::assertStringContainsString('>Name<', $html);
+        self::assertStringNotContainsString('Aller au contenu', $html);
+
+        $this->client->request('GET', '/en/qui-est-adem');
+        self::assertResponseStatusCodeSame(200);
+        self::assertStringContainsString('Who is Adem?', $this->client->getResponse()->getContent() ?: '');
+    }
+
     public function testLocaleRedirectCannotLeaveCurrentHost(): void
     {
         $this->client->request('GET', '/fr/locale/en', [], [], ['HTTP_REFERER' => 'https://attacker.example/path']);

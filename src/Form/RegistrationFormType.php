@@ -49,8 +49,8 @@ final class RegistrationFormType extends AbstractType
                 'label' => 'registration.form.email',
                 'attr' => ['autocomplete' => 'email'],
                 'constraints' => [
-                    new NotBlank(message: 'Veuillez entrer votre e-mail.'),
-                    new Email(message: 'Veuillez entrer une adresse e-mail valide.'),
+                    new NotBlank(message: 'validation.email_required'),
+                    new Email(message: 'validation.email_invalid'),
                     new Length(max: 180),
                 ],
             ])
@@ -63,7 +63,7 @@ final class RegistrationFormType extends AbstractType
                 'label' => 'registration.form.age_confirm',
                 'mapped' => false,
                 'constraints' => [
-                    new IsTrue(message: 'registration.form.age_required'),
+                    new IsTrue(message: 'validation.age_required'),
                 ],
             ])
 ;

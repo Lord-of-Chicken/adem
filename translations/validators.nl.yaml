@@ -1,0 +1,9 @@
+# Messages de validation des formulaires (domaine « validators »).
+validation.name_required: "Vul je naam in."
+validation.email_required: "Vul je e-mailadres in."
+validation.email_invalid: "Vul een geldig e-mailadres in."
+validation.message_required: "Schrijf je bericht."
+validation.password_required: "Kies een wachtwoord."
+validation.current_password_required: "Vul je huidige wachtwoord in."
+validation.new_password_required: "Kies een nieuw wachtwoord."
+validation.age_required: "Je moet 16 jaar of ouder zijn om je in te schrijven."

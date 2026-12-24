@@ -29,10 +29,10 @@ final class ResetPasswordRequestFormType extends AbstractType
     {
         $builder
             ->add('email', EmailType::class, [
-                'label' => 'E-mail',
+                'label' => 'form.email',
                 'attr' => ['autocomplete' => 'email'],
                 'constraints' => [
-                    new NotBlank(message: 'Entrez votre adresse e-mail.'),
+                    new NotBlank(message: 'validation.email_required'),
                     new Email(),
                     new Length(max: 180),
                 ],

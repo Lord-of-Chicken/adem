@@ -31,24 +31,24 @@ final class ContactFormType extends AbstractType
     {
         $builder
             ->add('name', TextType::class, [
-                'label' => 'Nom',
+                'label' => 'form.name',
                 'constraints' => [
-                    new NotBlank(message: 'Veuillez entrer votre nom.'),
+                    new NotBlank(message: 'validation.name_required'),
                     new Length(max: 100),
                 ],
             ])
             ->add('email', EmailType::class, [
-                'label' => 'E-mail',
+                'label' => 'form.email',
                 'constraints' => [
-                    new NotBlank(message: 'Veuillez entrer votre e-mail.'),
-                    new Email(message: 'Veuillez entrer une adresse e-mail valide.'),
+                    new NotBlank(message: 'validation.email_required'),
+                    new Email(message: 'validation.email_invalid'),
                 ],
             ])
             ->add('message', TextareaType::class, [
-                'label' => 'Message',
+                'label' => 'form.message',
                 'attr' => ['rows' => 6],
                 'constraints' => [
-                    new NotBlank(message: 'Veuillez entrer votre message.'),
+                    new NotBlank(message: 'validation.message_required'),
                     new Length(min: 10, max: 1000),
                 ],
             ]);
