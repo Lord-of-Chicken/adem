@@ -137,6 +137,7 @@
                                 <button type="button" class="qty-btn" id="plus-{{ tier.id }}" data-action="product#increment" aria-label="{{ 'home.qty_plus'|trans }}">+</button>
                             </div>
                             <input type="hidden" id="qty-{{ tier.id }}" value="{{ tier.min_qty }}">
+                            <p class="card__total" aria-live="polite">{{ 'home.qty_total'|trans }}&nbsp;: <span id="total-{{ tier.id }}" data-unit-cents="{{ (tier.unit_price_eur * 100)|round }}">{{ (tier.unit_price_eur * tier.min_qty)|number_format(2, ',', ' ') }}</span>&nbsp;€</p>
                             <button type="button" class="btn btn--primary btn--small" data-cart-url="{{ path('app_cart_add') }}" data-action="product#add">{{ 'home.add_to_cart'|trans }}</button>
                         </div>
                     </article>
@@ -167,6 +168,7 @@
                                 <button type="button" class="qty-btn" id="plus-{{ tier.id }}" data-action="product#increment" aria-label="{{ 'home.qty_plus'|trans }}">+</button>
                             </div>
                             <input type="hidden" id="qty-{{ tier.id }}" value="{{ tier.min_qty }}">
+                            <p class="card__total" aria-live="polite">{{ 'home.qty_total'|trans }}&nbsp;: <span id="total-{{ tier.id }}" data-unit-cents="{{ (tier.unit_price_eur * 100)|round }}">{{ (tier.unit_price_eur * tier.min_qty)|number_format(2, ',', ' ') }}</span>&nbsp;€</p>
 
                             <div class="form-group mt-1">
                                 <label class="form__label">{{ 'home.displayed_name'|trans }} :</label>
