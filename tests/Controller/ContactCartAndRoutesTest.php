@@ -47,7 +47,7 @@ final class ContactCartAndRoutesTest extends BackendWebTestCase
         $this->client->request('GET', '/fr/');
         self::assertResponseStatusCodeSame(200);
         $html = $this->client->getResponse()->getContent() ?: '';
-        self::assertMatchesRegularExpression("#<title>La Ruelle d(&\#039;|')Adem — #", $html);
+        self::assertMatchesRegularExpression("#<title>La Ruelle d(&\#039;|')Adem \| #", $html);
         self::assertStringContainsString('"alternateName":["Ruelle d\'Adem","La ruelle d\'Adem","ruelledadem","laruelledadem"]', $html);
     }
 
@@ -63,6 +63,20 @@ final class ContactCartAndRoutesTest extends BackendWebTestCase
         self::assertStringNotContainsString('"name":"1 bégonia ou plus (V.I.P.)"', $html);
     }
 
+    public function testEnglishPagesHaveNoFrenchLeftovers(): void
+    {
+        $this->client->request('GET', '/en/contact');
+        self::assertResponseStatusCodeSame(200);
+        $html = $this->client->getResponse()->getContent() ?: '';
+        self::assertStringContainsString('Skip to content', $html);
+        self::assertStringContainsString('>Name<', $html);
+        self::assertStringNotContainsString('Aller au contenu', $html);
+
+        $this->client->request('GET', '/en/qui-est-adem');
+        self::assertResponseStatusCodeSame(200);
+        self::assertStringContainsString('Who is Adem?', $this->client->getResponse()->getContent() ?: '');
+    }
+
     public function testLocaleRedirectCannotLeaveCurrentHost(): void
     {
         $this->client->request('GET', '/fr/locale/en', [], [], ['HTTP_REFERER' => 'https://attacker.example/path']);
@@ -71,6 +85,22 @@ final class ContactCartAndRoutesTest extends BackendWebTestCase
         self::assertResponseRedirects('/nl/galerie?filter=one');
         $this->client->request('GET', '/galerie');
         self::assertResponseRedirects('/fr/galerie', 301);
+    }
+
+    public function testUrlPrefixWinsOverSessionLocaleAndLanguageLinksAreDirect(): void
+    {
+        // Le visiteur choisit le néerlandais, puis ouvre une adresse /en/ : la page doit être en anglais.
+        $this->client->request('GET', '/fr/locale/nl');
+        $this->client->request('GET', '/en/galerie');
+        self::assertResponseStatusCodeSame(200);
+        $html = $this->client->getResponse()->getContent() ?: '';
+        self::assertStringContainsString('<html lang="en"', $html);
+        // Liens de langue directs (pas de redirection) vers la même page.
+        self::assertStringContainsString('href="/nl/galerie"', $html);
+        self::assertStringContainsString('href="/fr/galerie"', $html);
+        // La galerie doit être liée depuis le pied de page (sinon page orpheline pour Google).
+        $this->client->request('GET', '/en/');
+        self::assertStringContainsString('href="/en/galerie" class="site-footer__link"', $this->client->getResponse()->getContent() ?: '');
     }
 
     public function testCartAddConsentValidationAndQuantityFlow(): void

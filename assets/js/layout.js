@@ -5,7 +5,9 @@ function initFlashes() {
         const btn = document.createElement('button');
         btn.className = 'flash__close';
         btn.innerHTML = '&times;';
-        btn.setAttribute('aria-label', 'Fermer');
+        let closeLabel = 'Close';
+        try { closeLabel = JSON.parse(document.getElementById('cart-translations')?.textContent || '{}').lightbox_close || closeLabel; } catch (e) { /* libellé par défaut */ }
+        btn.setAttribute('aria-label', closeLabel);
         flash.appendChild(btn);
 
         function dismiss() {

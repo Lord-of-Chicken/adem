@@ -1,0 +1,9 @@
+# Messages de validation des formulaires (domaine « validators »).
+validation.name_required: "Please enter your name."
+validation.email_required: "Please enter your email address."
+validation.email_invalid: "Please enter a valid email address."
+validation.message_required: "Please enter your message."
+validation.password_required: "Please choose a password."
+validation.current_password_required: "Please enter your current password."
+validation.new_password_required: "Please choose a new password."
+validation.age_required: "You must be 16 or older to sign up."

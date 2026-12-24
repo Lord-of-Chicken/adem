@@ -52,15 +52,22 @@ import { Navigation, Pagination, EffectCoverflow, Keyboard, A11y, Autoplay } fro
         const images = [...swiperEl.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate) img')];
         if (!images.length) return;
 
+        // Libellés traduits fournis par base.html.twig (#cart-translations).
+        let t = {};
+        try { t = JSON.parse(document.getElementById('cart-translations')?.textContent || '{}'); } catch (e) { t = {}; }
+
         const lightbox = document.createElement('div');
         lightbox.className = 'lightbox';
         lightbox.innerHTML = `
-            <button class="lightbox__close" aria-label="Fermer">✕</button>
-            <button class="lightbox__nav lightbox__nav--prev" aria-label="Précédent">&#8592;</button>
+            <button class="lightbox__close">✕</button>
+            <button class="lightbox__nav lightbox__nav--prev">&#8592;</button>
             <img class="lightbox__img" src="" alt="">
-            <button class="lightbox__nav lightbox__nav--next" aria-label="Suivant">&#8594;</button>
+            <button class="lightbox__nav lightbox__nav--next">&#8594;</button>
             <span class="lightbox__counter"></span>
         `;
+        lightbox.querySelector('.lightbox__close').setAttribute('aria-label', t.lightbox_close || 'Close');
+        lightbox.querySelector('.lightbox__nav--prev').setAttribute('aria-label', t.lightbox_prev || 'Previous');
+        lightbox.querySelector('.lightbox__nav--next').setAttribute('aria-label', t.lightbox_next || 'Next');
         document.body.appendChild(lightbox);
 
         const img = lightbox.querySelector('.lightbox__img');
