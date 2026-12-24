@@ -432,7 +432,7 @@ press.category_official: "Publications Officielles"
 press.read_more: "Voir l'article"
 
 # Pages légales (RGPD)
-legal.last_updated: "Dernière mise à jour : juin 2026"
+legal.last_updated: "Dernière mise à jour : décembre 2026"
 
 # Mentions légales
 legal.mentions.title: "Mentions légales"
@@ -444,9 +444,9 @@ legal.mentions.contact_text: "Pour toute question, tu peux nous joindre via notr
 legal.mentions.ip_title: "Propriété intellectuelle"
 legal.mentions.ip_text: "L'ensemble des contenus de ce site (textes, photographies, illustrations, logo) est protégé par le droit d'auteur. Toute reproduction sans autorisation préalable est interdite."
 # Placeholders à compléter par l'éditeur (ne pas traduire — données à renseigner)
-legal.mentions.editor_placeholder: "[TODO RGPD — ÉDITEUR RESPONSABLE : nom, statut (ASBL / personne physique), adresse, n° BCE à compléter]"
-legal.mentions.host_placeholder: "[TODO RGPD — HÉBERGEUR : raison sociale, adresse, pays à compléter]"
-legal.mentions.contact_placeholder: "[TODO RGPD — COORDONNÉES DE CONTACT : e-mail / téléphone à compléter]"
+legal.mentions.editor_placeholder: "Bernard Schol, 4 chemin des Roses, 1180 Uccle, Belgique"
+legal.mentions.host_placeholder: "OVH SAS, SAS au capital de 50 000 000 €, RCS Lille Métropole 424 761 419 00045, 2 rue Kellermann, 59100 Roubaix, France"
+legal.mentions.contact_placeholder: "E-mail : info@ruelledadem.com"
 
 # Politique de confidentialité
 legal.privacy.title: "Politique de confidentialité"
@@ -461,8 +461,8 @@ legal.privacy.rights_title: "Tes droits"
 legal.privacy.cookies_title: "Cookies"
 legal.privacy.cookies_text: "Ce site utilise des cookies. Pour le détail des cookies utilisés et la façon de gérer ton consentement, consulte notre"
 # Politique de confidentialité — corps détaillé
-legal.privacy.controller_placeholder: "[TODO RGPD — RESPONSABLE DU TRAITEMENT : nom, adresse, n° BCE/ASBL à compléter]"
-legal.privacy.dpo_placeholder: "[TODO RGPD — CONTACT VIE PRIVÉE / DPO : adresse e-mail dédiée à compléter]"
+legal.privacy.controller_placeholder: "Bernard Schol, 4 chemin des Roses, 1180 Uccle, Belgique"
+legal.privacy.dpo_placeholder: "Contact vie privée : info@ruelledadem.com"
 legal.privacy.purposes_intro: "Nous traitons des données personnelles pour les finalités suivantes :"
 legal.privacy.purposes_account: "<strong>Création et gestion de compte</strong> — permettre l'inscription, l'authentification et l'accès à l'historique des contributions."
 legal.privacy.purposes_newsletter: "<strong>Newsletter / liste de diffusion</strong> — t'envoyer des informations sur la ruelle et ses événements, uniquement après inscription volontaire."
@@ -480,7 +480,7 @@ legal.privacy.retention_contact: "<strong>Messages du formulaire de contact</str
 legal.privacy.retention_account: "<strong>Compte utilisateur</strong> — tant que le compte est actif ; supprimé sur demande."
 legal.privacy.recipients_intro: "Tes données ne sont jamais vendues. Elles peuvent être communiquées à des sous-traitants strictement nécessaires au fonctionnement du service :"
 legal.privacy.recipients_stripe: "<strong>Stripe</strong> — prestataire de paiement. Le traitement des paiements peut impliquer un <strong>transfert de données vers les États-Unis (USA)</strong>. Ce transfert est encadré par un <strong>accord de traitement des données (DPA)</strong> et par les <strong>clauses contractuelles types (CCT / SCC)</strong> de la Commission européenne, garantissant un niveau de protection adéquat."
-legal.privacy.recipients_host_placeholder: "[TODO RGPD — HÉBERGEUR : nom et localisation des serveurs à compléter]"
+legal.privacy.recipients_host_placeholder: "OVH SAS (Roubaix, France), hébergeur du site et de sa base de données"
 legal.privacy.recipients_analytics: "<strong>Google Analytics</strong> — mesure d'audience anonymisée, uniquement après consentement (voir la politique cookies)."
 legal.privacy.rights_intro: "Conformément au RGPD, tu disposes des droits suivants sur tes données :"
 legal.privacy.rights_access: "<strong>Droit d'accès</strong> — obtenir une copie des données que nous détenons."
@@ -490,7 +490,7 @@ legal.privacy.rights_portability: "<strong>Droit à la portabilité</strong> —
 legal.privacy.rights_objection: "<strong>Droit d'opposition</strong> — t'opposer à un traitement fondé sur l'intérêt légitime."
 legal.privacy.rights_withdraw: "<strong>Droit de retirer ton consentement</strong> — à tout moment, sans affecter la licéité du traitement antérieur."
 legal.privacy.rights_exercise: "Pour exercer ces droits, contacte-nous :"
-legal.privacy.rights_exercise_placeholder: "[TODO RGPD — CONTACT EXERCICE DES DROITS : adresse e-mail / postale à compléter]"
+legal.privacy.rights_exercise_placeholder: "info@ruelledadem.com ou par courrier à Bernard Schol, 4 chemin des Roses, 1180 Uccle, Belgique"
 legal.privacy.rights_complaint: "Tu as également le droit d'introduire une réclamation auprès de l'<strong>Autorité de protection des données (APD / Gegevensbeschermingsautoriteit)</strong>, Rue de la Presse 35, 1000 Bruxelles —"
 
 # Politique cookies
