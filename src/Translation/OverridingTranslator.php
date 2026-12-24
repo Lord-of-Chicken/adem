@@ -31,9 +31,12 @@ final class OverridingTranslator implements TranslatorInterface, TranslatorBagIn
     ) {
     }
 
-    public function trans(?string $id, array $parameters = [], ?string $domain = null, ?string $locale = null): string
+    /**
+     * @param array<string, mixed> $parameters
+     */
+    public function trans(string $id, array $parameters = [], ?string $domain = null, ?string $locale = null): string
     {
-        if (null !== $id && '' !== $id && 'messages' === ($domain ?? 'messages')) {
+        if ('' !== $id && 'messages' === ($domain ?? 'messages')) {
             $locale = $locale ?: $this->inner->getLocale();
             if (in_array($locale, TranslationOverrideStore::LOCALES, true)) {
                 $text = $this->overrides->overrides($locale)[$id] ?? null;

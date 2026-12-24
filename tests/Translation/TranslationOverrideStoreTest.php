@@ -72,6 +72,7 @@ final class TranslationOverrideStoreTest extends TestCase
         self::assertStringContainsString('# Pied', $content);
         self::assertStringNotContainsString('Ligne deux', $content);
         $parsed = Yaml::parse($content);
+        self::assertIsArray($parsed);
         self::assertSame("Autre un.\n\nAutre deux.", $parsed['home.block']);
         self::assertSame('Après', $parsed['home.after']);
         self::assertSame('Pied', $parsed['footer.text']);
