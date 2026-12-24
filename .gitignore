@@ -105,3 +105,15 @@ phpstan.neon
 /var/recovery/
 
 /.php-cs-fixer.cache
+# Dépôt public : notes internes et configurations d'IA, sur le Mac seulement
+.ai/
+.agents/
+.claude/
+.codex/
+.windsurf/
+.mcp.json
+/AGENTS.md
+/CLAUDE.md
+docs/AUDIT-*
+docs/DEPLOY-OVH-*
+docs/DEV-SLIDES-*
