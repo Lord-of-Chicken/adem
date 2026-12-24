@@ -10,7 +10,7 @@ PHP >=8.4 pour l’application ; PHP 8.5 pour PHPUnit 13 et la CI. MySQL 8.4, Co
 Le vault Symfony est initialisé mais sa présence ne prouve pas que les secrets y sont renseignés. Ne pas archiver ou versionner les clés privées `*.decrypt.private.php`. Si un vault chiffré est utilisé, fournir sa clé de déchiffrement séparément. L’archive produite exclut les secrets locaux et la clé privée.
 
 ## CI et vérification locale
-La CI `.github/workflows/backend.yml` ne déploie rien. Elle construit une base MySQL éphémère dédiée, crée le schéma depuis les mappings, charge les formules puis exécute PHPUnit sans skips, PHPStan niveau 10 sans ignorances, lint configuration/conteneur, validation schéma, Composer et couverture. Les migrations historiques incluent l’ancien projet et des drops : ne pas les exécuter aveuglément pour initialiser une installation neuve.
+La CI `.github/workflows/backend.yml` ne déploie rien. Sur `main`, `deploy-ovh.yml` l'appelle et ne déploie que si elle est verte. Elle construit une base MySQL éphémère dédiée, crée le schéma depuis les mappings, charge les formules puis exécute PHPUnit sans skips, PHPStan niveau 10 sans ignorances, lint configuration/conteneur, validation schéma, Composer et couverture. Les migrations historiques incluent l’ancien projet et des drops : ne pas les exécuter aveuglément pour initialiser une installation neuve.
 En local, choisir un TEST_TOKEN distinct, créer cette base isolée et lancer `bash scripts/quality.sh`. Aucun test ne doit utiliser la base de production. SMTP est forcé à null en environnement test ; Stripe est doublé dans les tests.
 
 ## Release

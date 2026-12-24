@@ -1,11 +1,14 @@
 name: Backend checks
 on:
   push:
+    # Sur main, « Déploiement OVH » appelle ces tests lui-même et les attend avant de déployer.
+    branches-ignore: [main]
   pull_request:
+  workflow_call:
 permissions:
   contents: read
 concurrency:
-  group: backend-${{ github.ref }}
+  group: backend-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   backend:
