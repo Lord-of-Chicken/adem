@@ -44,12 +44,14 @@
     {#- Image requise par Google (fiches marchand) : image propre au tier si fournie, sinon photo de la ruelle. -#}
     {%- set _default_product_image = 'img/ruelle/6a06be152b5069.50322489.jpg' %}
     {#- Le don libre (montant choisi, prix 0) n'est pas une fiche produit. -#}
+    {#- Google ne voit pas la section « Formules V.I.P. » : on suffixe le nom des offres V.I.P. pour les distinguer des standard. -#}
+    {%- set _vip_ids = (tiers_vip|default([]))|map(t => t.id) %}
     {%- for tier in _all_tiers|filter(t => t.id != 'free_donation') %}
     <script type="application/ld+json">
     {{ {
         '@context': 'https://schema.org',
         '@type': 'Product',
-        'name': tier.title,
+        'name': tier.id in _vip_ids ? 'home.tier_vip_schema_name'|trans({'%name%': tier.title}) : tier.title,
         'description': tier.detail|default(tier.title),
         'image': [absolute_url(asset(tier.image|default(_default_product_image)))],
         'brand': { '@type': 'Brand', 'name': site_brand.title },

@@ -51,6 +51,18 @@ final class ContactCartAndRoutesTest extends BackendWebTestCase
         self::assertStringContainsString('"alternateName":["Ruelle d\'Adem","La ruelle d\'Adem","ruelledadem","laruelledadem"]', $html);
     }
 
+    public function testProductJsonLdDistinguishesVipOffers(): void
+    {
+        $this->client->request('GET', '/fr/');
+        self::assertResponseStatusCodeSame(200);
+        $html = $this->client->getResponse()->getContent() ?: '';
+        // Même titre visible pour pack_3 (6 €) et vip_20 (20 €) : seul le nom Google des V.I.P. est suffixé.
+        self::assertStringContainsString('"name":"3 bégonias + jardinière","description":"Ensemble prêt à planter."', $html);
+        self::assertStringContainsString('"name":"3 bégonias + jardinière (V.I.P.)"', $html);
+        self::assertStringContainsString('"name":"1 palette + 12 bégonias + 4 jardinières zinc (V.I.P.)"', $html);
+        self::assertStringNotContainsString('"name":"1 bégonia ou plus (V.I.P.)"', $html);
+    }
+
     public function testLocaleRedirectCannotLeaveCurrentHost(): void
     {
         $this->client->request('GET', '/fr/locale/en', [], [], ['HTTP_REFERER' => 'https://attacker.example/path']);
