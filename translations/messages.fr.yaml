@@ -445,7 +445,7 @@ legal.mentions.contact_text: "Pour toute question, tu peux nous joindre via notr
 legal.mentions.ip_title: "Propriété intellectuelle"
 legal.mentions.ip_text: "L'ensemble des contenus de ce site (textes, photographies, illustrations, logo) est protégé par le droit d'auteur. Toute reproduction sans autorisation préalable est interdite."
 # Placeholders à compléter par l'éditeur (ne pas traduire — données à renseigner)
-legal.mentions.editor_placeholder: "Bernard Schol, 4 chemin des Roses, 1180 Uccle, Belgique"
+legal.mentions.editor_placeholder: "Initiative citoyenne portée par Bernard Schol, 4 chemin des Roses, 1180 Uccle, Belgique"
 legal.mentions.host_placeholder: "OVH SAS, SAS au capital de 50 000 000 €, RCS Lille Métropole 424 761 419 00045, 2 rue Kellermann, 59100 Roubaix, France"
 legal.mentions.contact_placeholder: "E-mail : info@ruelledadem.com"
 
