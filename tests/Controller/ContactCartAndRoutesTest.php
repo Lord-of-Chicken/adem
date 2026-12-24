@@ -86,6 +86,9 @@ final class ContactCartAndRoutesTest extends BackendWebTestCase
         // Liens de langue directs (pas de redirection) vers la même page.
         self::assertStringContainsString('href="/nl/galerie"', $html);
         self::assertStringContainsString('href="/fr/galerie"', $html);
+        // La galerie doit être liée depuis le pied de page (sinon page orpheline pour Google).
+        $this->client->request('GET', '/en/');
+        self::assertStringContainsString('href="/en/galerie" class="site-footer__link"', $this->client->getResponse()->getContent() ?: '');
     }
 
     public function testCartAddConsentValidationAndQuantityFlow(): void
