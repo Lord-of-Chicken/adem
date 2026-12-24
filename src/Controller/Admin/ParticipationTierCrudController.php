@@ -48,11 +48,7 @@ class ParticipationTierCrudController extends AbstractCrudController
 
         yield NumberField::new('unitPriceEur', 'Prix unitaire (€)')
             ->setNumDecimals(2)
-            ->setHelp('Prix réellement facturé. 0 pour un don libre.');
-
-        yield BooleanField::new('pricedPerUnit', 'Prix × quantité')
-            ->setHelp('Coché : le prix est multiplié par la quantité. Décoché : prix forfaitaire.')
-            ->renderAsSwitch($pageName !== Crud::PAGE_INDEX);
+            ->setHelp('Prix facturé pour une unité, multiplié par la quantité choisie. 0 pour un don libre.');
 
         yield ChoiceField::new('tierGroup', 'Groupe')
             ->setChoices(['Standard' => 'standard', 'VIP' => 'vip'])

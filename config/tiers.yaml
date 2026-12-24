@@ -18,7 +18,7 @@ tiers:
     price_unit: '€'
     price_suffix: null
     unit_price_eur: 6.00
-    priced_per_unit: false
+    priced_per_unit: true
     min_qty: 1
     max_qty: 500
     group: standard
@@ -30,7 +30,7 @@ tiers:
     price_unit: '€'
     price_suffix: null
     unit_price_eur: 20.00
-    priced_per_unit: false
+    priced_per_unit: true
     min_qty: 1
     max_qty: 500
     group: vip
@@ -42,7 +42,7 @@ tiers:
     price_unit: '€'
     price_suffix: null
     unit_price_eur: 50.00
-    priced_per_unit: false
+    priced_per_unit: true
     min_qty: 1
     max_qty: 500
     group: vip
@@ -54,7 +54,7 @@ tiers:
     price_unit: '€'
     price_suffix: null
     unit_price_eur: 0.00
-    priced_per_unit: false
+    priced_per_unit: true
     min_qty: 1
     max_qty: 1
     group: standard

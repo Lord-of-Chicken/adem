@@ -113,6 +113,17 @@ final class CartServiceTest extends TestCase
         self::assertSame(2500, $cart->totalCents($catalog));
     }
 
+    public function testTotalCentsMultipliesPacksWhateverTheStoredFlag(): void
+    {
+        $cart = $this->makeService();
+        $catalog = $this->catalog();
+
+        // vip_20 is stored with priced_per_unit = false, as in production.
+        $cart->addLine('vip_20', 3, null, $catalog);
+
+        self::assertSame(6000, $cart->totalCents($catalog));
+    }
+
     public function testTotalCentsWithMixedTierAndFreeDonation(): void
     {
         $cart = $this->makeService();
@@ -188,13 +199,13 @@ final class CartServiceTest extends TestCase
         $cart->addLine('does_not_exist', 1, null, $catalog);
     }
 
-    public function testFlatPriceNeverMultipliesByQuantity(): void
+    public function testPackPriceMultipliesByQuantity(): void
     {
         $cart = $this->makeService();
         $catalog = $this->catalog();
         $cart->addLine('vip_20', 5, 'Alice', $catalog);
-        self::assertSame(2000, $cart->totalCents($catalog));
-        self::assertSame(2000, $cart->getLineTotal($cart->getLines()[0]['line_id'], $catalog));
+        self::assertSame(10000, $cart->totalCents($catalog));
+        self::assertSame(10000, $cart->getLineTotal($cart->getLines()[0]['line_id'], $catalog));
     }
 
     public function testMergeClampsQuantityAndNormalizesNames(): void
@@ -297,7 +308,7 @@ final class CartServiceTest extends TestCase
             'donor_name' => null, 'custom_price_cents' => $customPrice];
     }
 
-    public function testManyMixedLinesPreserveUnitFlatAndCustomTotals(): void
+    public function testManyMixedLinesPreserveUnitPackAndCustomTotals(): void
     {
         $lines = [];
         for ($i = 0; $i < 100; ++$i) {
@@ -305,7 +316,7 @@ final class CartServiceTest extends TestCase
             $lines[] = $this->rawLine('flat-'.$i, 'vip_20', 7);
             $lines[] = $this->rawLine('custom-'.$i, 'free_donation', 2, 123);
         }
-        self::assertSame(100 * (300 + 2000 + 246), $this->serviceWithLines($lines)->totalCents($this->catalog()));
+        self::assertSame(100 * (300 + 14000 + 246), $this->serviceWithLines($lines)->totalCents($this->catalog()));
     }
 
     public function testDuplicateIdsKeepFirstAmountAndIgnoreLaterUnknownTier(): void
@@ -316,7 +327,7 @@ final class CartServiceTest extends TestCase
             $this->rawLine('same', 'unknown', 999),
         ]);
         $catalog = $this->catalog();
-        self::assertSame(2600, $cart->totalCents($catalog));
+        self::assertSame(300 + 10000 + 300, $cart->totalCents($catalog));
         self::assertSame(300, $cart->getLineTotal('same', $catalog));
     }
 
@@ -348,7 +359,7 @@ final class CartServiceTest extends TestCase
         $stack->push($request);
         $cart = new CartService($stack);
         $catalog = $this->catalog();
-        self::assertSame(2300, $cart->totalCents($catalog));
+        self::assertSame(300 + 16000, $cart->totalCents($catalog));
         self::assertSame(400, $cart->totalCents($catalog));
     }
 

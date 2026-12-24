@@ -48,6 +48,7 @@ class ParticipationTier
     #[Assert\PositiveOrZero]
     private string $unitPriceEur;
 
+    /** Conservé en base, sans effet : le prix est toujours multiplié par la quantité (2026-12-24). */
     #[ORM\Column(name: 'priced_per_unit')]
     private bool $pricedPerUnit = false;
 

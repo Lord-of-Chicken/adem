@@ -30,7 +30,7 @@ final class PaymentFlowTest extends BackendWebTestCase
                 self::assertIsArray($items[0]);
                 self::assertIsArray($items[0]['price_data']);
                 self::assertSame(2000, $items[0]['price_data']['unit_amount']);
-                self::assertSame(1, $items[0]['quantity']);
+                self::assertSame(5, $items[0]['quantity']);
                 self::assertNull($email);
                 self::assertArrayHasKey('order_id', $metadata);
                 self::assertTrue(ctype_digit($metadata['order_id']));
@@ -49,7 +49,7 @@ final class PaymentFlowTest extends BackendWebTestCase
         self::assertResponseRedirects('https://checkout.stripe.com/c/fixture', 303);
         $order = $this->em->getRepository(Order::class)->findOneBy(['stripeCheckoutSessionId' => 'cs_fixture']);
         self::assertNotNull($order);
-        self::assertSame(2000, $order->getTotalCents());
+        self::assertSame(10000, $order->getTotalCents());
         self::assertSame($this->lines(), $order->getCartData());
         self::assertFalse($order->isPaid());
         $this->client->request('GET', '/fr/checkout');

@@ -195,7 +195,7 @@ final class ParticipationCatalog
     }
 
     /**
-     * Calculates the total price in cents for a tier line.
+     * Calculates the total price in cents for a tier line: unit price times quantity, for every tier.
      *
      * @param Tier $tier The tier data
      * @param int $quantity The quantity
@@ -203,12 +203,7 @@ final class ParticipationCatalog
      */
     public function lineTotalCents(array $tier, int $quantity): int
     {
-        $quantity = max(1, $quantity);
-        if ($tier['priced_per_unit']) {
-            return self::eurToCents($tier['unit_price_eur']) * $quantity;
-        }
-
-        return self::eurToCents($tier['unit_price_eur']);
+        return self::eurToCents($tier['unit_price_eur']) * max(1, $quantity);
     }
 
     /**

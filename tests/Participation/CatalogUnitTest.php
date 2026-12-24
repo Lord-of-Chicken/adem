@@ -32,7 +32,7 @@ final class CatalogUnitTest extends TestCase
         self::assertSame([], $groups['standard']);
         self::assertSame('Translated home.fixture_detail', $groups['vip'][0]['detail']);
         self::assertSame('Translated home.suffix', $groups['vip'][0]['price_suffix']);
-        self::assertSame(2000, $catalog->lineTotalCents($catalog->require('fixture'), 5));
+        self::assertSame(10000, $catalog->lineTotalCents($catalog->require('fixture'), 5));
         self::assertSame('1 234,56', $catalog->formatEurosFromCents(123456));
         self::assertSame(1999, ParticipationCatalog::eurToCents('19.99'));
         self::assertSame(101, ParticipationCatalog::eurToCents(1.005));

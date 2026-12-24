@@ -90,8 +90,8 @@ final class ParticipationCatalogTest extends KernelTestCase
 
         // begonia_unit is priced per unit (1.00 € => 100 cents) * qty 3 = 300.
         self::assertSame(300, $catalog->lineTotalCents($catalog->require('begonia_unit'), 3));
-        // vip_20 is a flat price (20.00 €), quantity ignored.
-        self::assertSame(2000, $catalog->lineTotalCents($catalog->require('vip_20'), 5));
+        // Packs are cumulated too: vip_20 (20.00 €) * qty 5.
+        self::assertSame(10000, $catalog->lineTotalCents($catalog->require('vip_20'), 5));
     }
 
     public function testGetTranslatedTiersSplitsByGroupAndResolvesKeys(): void

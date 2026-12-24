@@ -30,7 +30,7 @@ La chaîne vérifie YAML (app, traductions, CI, Compose), conteneur, mappings et
 PHPStan analyse src, tests, migrations, configuration PHP, points d’entrée bin/public et importmap au niveau 10, avec extensions Doctrine/Symfony. Aucune baseline ni ignoreErrors ; seule exclusion src/var (ancien cache généré). Le chargeur Doctrine utilise la métadonnée ORM sans requête DB ; cache:warmup dev fournit le conteneur compilé pour l’analyse. Les extensions sont uniquement des dépendances de développement.
 
 ## Comportements couverts
-- Catalogue/panier : prix forfaitaire et unitaire, arrondis, dons libres/bornes, quantités, consentement donneur, sessions invalides, mutations CSRF.
+- Catalogue/panier : prix unitaire × quantité pour toutes les formules, arrondis, dons libres/bornes, quantités, consentement donneur, sessions invalides, mutations CSRF.
 - Paiement : payload SDK, variable URL Stripe littérale, timeout simulé, conservation panier, réutilisation courte checkout, retour lié à la session et au panier payé, événements signés, devise/montant, rejeu, échec partiel et reprise, deux processus concurrents MySQL.
 - Identité : inscription/validation, connexion/refus, permissions utilisateur/admin, reset expiré/consommé, réponse uniforme après échec mail, modification rôle interdite, changement mot de passe et anonymisation des données du compte/newsletter/commandes.
 - Newsletter : double opt-in, expiration, confirmation/rejeu, désinscription par lien et profil, révocation pending, échec transport, purge.

@@ -58,8 +58,8 @@ final class ContactCartAndRoutesTest extends BackendWebTestCase
         self::assertResponseStatusCodeSame(200);
         $data = json_decode($this->client->getResponse()->getContent() ?: '', true);
         self::assertIsArray($data);
-        self::assertSame('20,00', $data['newLineTotal']);
-        self::assertSame('20,00', $data['newTotalHtml']);
+        self::assertSame('160,00', $data['newLineTotal']);
+        self::assertSame('160,00', $data['newTotalHtml']);
         $this->client->request('POST', '/fr/panier/ajouter', ['_token' => $this->csrf('cart_add'), 'tier_id' => 'free_donation', 'amount' => '0.99'], [], ['HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest']);
         $data = json_decode($this->client->getResponse()->getContent() ?: '', true);
         self::assertIsArray($data);
@@ -85,6 +85,7 @@ final class ContactCartAndRoutesTest extends BackendWebTestCase
         $token = $crawler->filter('#cart-csrf-token')->attr('value');
         $this->client->request('POST', $url, ['_token' => $token, 'quantity' => 3], [], $ajax);
         self::assertResponseStatusCodeSame(200);
+        self::assertStringContainsString('"newLineTotal":"18,00"', $this->client->getResponse()->getContent() ?: '');
         self::assertSame('3', trim($this->client->request('GET', '/'.$locale.'/panier')->filter('.qty-number')->text()));
     }
 

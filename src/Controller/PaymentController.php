@@ -115,7 +115,7 @@ final class PaymentController extends AbstractController
                         ],
                         'unit_amount'  => $unitAmount,
                     ],
-                    'quantity' => $tier['priced_per_unit'] || $line['custom_price_cents'] !== null ? $line['quantity'] : 1,
+                    'quantity' => $line['quantity'],
                 ];
             }
 
