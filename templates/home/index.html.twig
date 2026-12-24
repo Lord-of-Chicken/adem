@@ -31,11 +31,6 @@
         'url': app.request.schemeAndHttpHost ~ '/',
         'description': 'home.subtitle'|trans,
         'logo': absolute_url(asset(site_brand.logo_asset)),
-        'sameAs': [
-            'https://www.facebook.com/ruelledadem',
-            'https://twitter.com/ruelledadem',
-            'https://www.instagram.com/ruelledadem'
-        ],
         'address': { '@type': 'PostalAddress', 'addressLocality': 'Bruxelles', 'addressCountry': 'BE' },
         'contactPoint': { '@type': 'ContactPoint', 'contactType': 'customer service', 'email': 'info@ruelledadem.com' }
     }|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_HEX_TAG'))|raw }}

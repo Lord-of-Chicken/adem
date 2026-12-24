@@ -34,8 +34,6 @@
     <meta name="twitter:title" content="{% block twitter_title %}{{ site_brand.title }}{% endblock %}">
     <meta name="twitter:description" content="{% block twitter_description %}{{ 'site.default_description'|trans }}{% endblock %}">
     <meta name="twitter:image" content="{{ block('og_image') }}">
-    <meta name="twitter:site" content="@ruelledadem">
-    <meta name="twitter:creator" content="@ruelledadem">
     {%- set _route_params = app.request.attributes.get('_route_params')|default({}) %}
     {% if '_locale' in (_route_params|keys) %}
     <link rel="alternate" hreflang="fr" href="{{ url(app.current_route, _route_params|merge({'_locale': 'fr'})) }}">
