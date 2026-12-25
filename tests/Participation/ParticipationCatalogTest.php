@@ -17,7 +17,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * and exposes the same shape/values the site relied on when they came from YAML.
  *
  * Requires the seeded test database (php bin/console app:seed-participation-tiers
- * --env=test). Skipped cleanly when the DB is unreachable — see docs/TESTING.md.
+ * --env=test). Skipped cleanly when the DB is unreachable — see docs/tests.md.
  */
 final class ParticipationCatalogTest extends KernelTestCase
 {

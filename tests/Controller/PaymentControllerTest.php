@@ -18,7 +18,7 @@ use Symfony\Component\Routing\RouterInterface;
  * Functional tests for the Stripe payment return endpoints.
  *
  * Requires the test database (the success route looks up an Order by Stripe
- * session id). Skipped cleanly when the DB is unreachable — see docs/TESTING.md.
+ * session id). Skipped cleanly when the DB is unreachable — see docs/tests.md.
  */
 final class PaymentControllerTest extends WebTestCase
 {
