@@ -25,8 +25,8 @@ final class StripeTestModeTest extends BackendWebTestCase
 
     protected function setUp(): void
     {
-        $key = (string) ($_SERVER['STRIPE_SECRET_KEY'] ?? $_ENV['STRIPE_SECRET_KEY'] ?? getenv('STRIPE_SECRET_KEY'));
-        if (!str_starts_with($key, 'sk_test_')) {
+        $key = $_SERVER['STRIPE_SECRET_KEY'] ?? $_ENV['STRIPE_SECRET_KEY'] ?? getenv('STRIPE_SECRET_KEY');
+        if (!is_string($key) || !str_starts_with($key, 'sk_test_')) {
             self::fail('STRIPE_SECRET_KEY must be a Stripe TEST key (sk_test_...). Refusing to call Stripe.');
         }
         parent::setUp();
@@ -95,6 +95,7 @@ final class StripeTestModeTest extends BackendWebTestCase
         $this->report('3. Paiement carte test 4242 + reçu Stripe lisible : OK');
 
         // 4. Webhook built from the real session, signed like Stripe does.
+        /** @var array<string, mixed> $object */
         $object = $session->toArray();
         unset($object['line_items']);
         $object['status'] = 'complete';
