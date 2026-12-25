@@ -28,6 +28,13 @@
         </testsuite>
     </testsuites>
 
+    <groups>
+        <exclude>
+            <!-- Real Stripe TEST API, run only by .github/workflows/stripe-test-mode.yml -->
+            <group>stripe-test-mode</group>
+        </exclude>
+    </groups>
+
     <source ignoreSuppressionOfDeprecations="true"
             restrictNotices="true"
             restrictWarnings="true">

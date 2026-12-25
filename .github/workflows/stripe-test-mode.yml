@@ -1,0 +1,61 @@
+name: Stripe mode test
+# Calls the real Stripe API with a TEST key only (secret STRIPE_TEST_SECRET_KEY).
+# Never deploys, never touches production. Runs on pushes to this branch only.
+on:
+  push:
+    branches: ['test/stripe-mode-test']
+permissions:
+  contents: read
+concurrency:
+  group: stripe-test-mode
+  cancel-in-progress: false
+jobs:
+  stripe:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only-password
+          MYSQL_DATABASE: ruellenadem_test_ci
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    env:
+      APP_ENV: test
+      APP_SECRET: isolated-ci-fixture
+      DATABASE_URL: mysql://root:ci-only-password@127.0.0.1:3306/ruellenadem?serverVersion=8.4.0&charset=utf8mb4
+      TEST_TOKEN: _ci
+      STRIPE_SECRET_KEY: ${{ secrets.STRIPE_TEST_SECRET_KEY }}
+      STRIPE_PUBLISHABLE_KEY: pk_test_fixture
+      STRIPE_WEBHOOK_SECRET: whsec_audit_fixture
+      PAYMENT_RECEIPTS_SEND_ENABLED: '1'
+      MAILER_DSN: null://null
+      DEFAULT_URI: http://localhost
+    steps:
+      - name: Vérifier que la clé est une clé de TEST
+        run: |
+          case "$STRIPE_SECRET_KEY" in
+            sk_test_*) echo "Clé de test présente." ;;
+            "") echo "::error::Secret STRIPE_TEST_SECRET_KEY absent."; exit 1 ;;
+            *) echo "::error::STRIPE_TEST_SECRET_KEY n'est pas une clé de test (sk_test_...). Arrêt."; exit 1 ;;
+          esac
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: ctype, iconv, intl, mbstring, pdo_mysql, gd, sodium
+          coverage: none
+          tools: composer:v2
+      - run: composer install --prefer-dist --no-interaction --no-scripts
+      - run: php bin/console doctrine:schema:create --env=test
+      - run: php bin/console app:seed-participation-tiers --env=test
+      - run: vendor/bin/phpunit --group stripe-test-mode --display-skipped
+      - name: Rapport
+        if: always()
+        run: |
+          if [ -f var/stripe-test-report.txt ]; then
+            cat var/stripe-test-report.txt
+            { echo '## Test Stripe (mode test)'; echo '```'; cat var/stripe-test-report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
