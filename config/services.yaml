@@ -10,6 +10,8 @@ parameters:
     stripe.publishable_key: '%env(STRIPE_PUBLISHABLE_KEY)%'
     stripe_secret_key: '%env(STRIPE_SECRET_KEY)%'
     app.contact_email: 'info@ruelledadem.com'
+    # Textes modifiés depuis l'admin : hors du dépôt, jamais écrasés par un déploiement (var/ est exclu du rsync).
+    app.translation_overrides_dir: '%kernel.project_dir%/var/translations/%kernel.environment%'
 
 services:
     # default configuration for services in *this* file

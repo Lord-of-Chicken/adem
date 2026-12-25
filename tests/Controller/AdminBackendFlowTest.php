@@ -41,4 +41,29 @@ final class AdminBackendFlowTest extends BackendWebTestCase
         self::assertResponseRedirects('/fr/admin/carousel');
         self::assertNull($this->em->find(MediaItem::class, $id));
     }
+
+    public function testTranslationEditorChangesSurviveRepositoryFilesAndCanBeUndone(): void
+    {
+        $repoFile = dirname(__DIR__, 2).'/translations/messages.fr.yaml';
+        $before = (string) file_get_contents($repoFile);
+        $this->client->loginUser($this->user(admin: true));
+        $crawler = $this->client->request('GET', '/admin/translations/fr');
+        $content = $crawler->filter('#translation-content')->text(normalizeWhitespace: false);
+        $token = $crawler->filter('input[name="_token"]')->attr('value');
+        $changed = preg_replace('/^home\.title: .*$/m', 'home.title: "Titre modifié depuis l\'admin"', $content, 1);
+        self::assertNotSame($content, $changed);
+
+        $this->client->request('POST', '/admin/translations/fr', ['_token' => $token, 'content' => $changed]);
+        self::assertResponseRedirects();
+        self::assertSame($before, file_get_contents($repoFile));
+        $this->client->request('GET', '/fr/');
+        self::assertSelectorTextContains('title', "Titre modifié depuis l'admin");
+        $crawler = $this->client->request('GET', '/admin/translations/fr');
+        self::assertStringContainsString("Titre modifié depuis l'admin", $crawler->filter('#translation-content')->text(normalizeWhitespace: false));
+
+        $this->client->request('POST', '/admin/translations/fr', ['_token' => $token, 'action' => 'reset']);
+        self::assertResponseRedirects();
+        $this->client->request('GET', '/fr/');
+        self::assertSelectorTextNotContains('title', "Titre modifié depuis l'admin");
+    }
 }
