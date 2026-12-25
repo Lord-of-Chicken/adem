@@ -13,7 +13,7 @@ En ligne : **https://www.ruelledadem.com** — trilingue français / néerlandai
 - **Participation** : catalogue de formules, panier en session, paiement par carte via **Stripe Checkout**, webhook signé et idempotent, reçu de paiement par e-mail.
 - **Comptes** : inscription, connexion, mot de passe oublié, profil, suppression (anonymisation) du compte.
 - **Newsletter** : double opt-in, désinscription par lien, purge des jetons expirés.
-- **Administration** (EasyAdmin) : formules, commandes, utilisateurs, médias du carrousel (envoi, recadrage, tri par glisser-déposer).
+- **Administration** (EasyAdmin) : formules, commandes, utilisateurs, médias du carrousel (envoi, recadrage, tri par glisser-déposer), éditeur des traductions.
 - **Sécurité** : en-têtes CSP/HSTS, CSRF partout, masquage des données personnelles dans les logs, endpoint `/health`.
 
 ## Stack

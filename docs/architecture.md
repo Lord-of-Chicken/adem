@@ -8,6 +8,7 @@ Application Symfony 8.2 monolithique, rendue côté serveur (Twig), avec un peu 
 - Routes hors préfixe : `/sitemap.xml`, `/health`, `/stripe/webhook`, et l’upload média admin.
 - `LocaleListener` fixe la langue de la requête ; le sélecteur de langue pointe directement vers la même page dans l’autre langue.
 - Textes : `translations/messages.{fr,nl,en}.yaml` et `validators.*.yaml`. **Aucun texte en dur dans les templates** : un test bloque la CI si une clé manque dans une langue.
+- L’éditeur de traductions de l’admin n’écrit pas dans `translations/` : il enregistre seulement les textes modifiés dans `var/translations/<env>/` (préservé au déploiement), appliqués par un décorateur du translator.
 
 ## Code (`src/`)
 
