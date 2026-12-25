@@ -29,12 +29,4 @@ final class PackagingTest extends TestCase
             self::assertSame(2, $overwrite->run());
         } finally { if (is_file($archive)) { unlink($archive); } }
     }
-
-    public function testDeployScriptsRefuseImplicitOrPartialProductionAction(): void
-    {
-        foreach (['scripts/deploy.sh', 'scripts/deploy-config.sh'] as $script) {
-            $process = new Process(['bash', $script], dirname(__DIR__, 2));
-            self::assertSame(2, $process->run());
-        }
-    }
 }

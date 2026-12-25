@@ -16,7 +16,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
  * Tests the GDPR purge of expired, never-confirmed newsletter tokens.
  *
  * Requires the test database. Skipped cleanly when the DB is unreachable —
- * see docs/TESTING.md.
+ * see docs/tests.md.
  */
 final class NewsletterConfirmationRepositoryTest extends KernelTestCase
 {

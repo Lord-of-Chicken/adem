@@ -17,7 +17,7 @@ use Symfony\Component\Routing\RouterInterface;
  *
  * Requires the test database (mysql, schema `ruellenadem_test`, migrations applied).
  * If the database is unreachable the tests are skipped rather than failed so the
- * suite stays green on machines where Docker/MySQL is down. See docs/TESTING.md.
+ * suite stays green on machines where Docker/MySQL is down. See docs/tests.md.
  */
 final class SecurityControllerTest extends WebTestCase
 {
