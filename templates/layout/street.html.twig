@@ -58,6 +58,7 @@
                 <a href="{{ path('app_cookies_policy') }}" class="site-footer__link">{{ 'nav.cookies_policy'|trans }}</a>
             </nav>
             <p class="site-footer__copy">&copy; {{ "now"|date("Y") }} {{ site_brand.title }}</p>
+            <p class="site-footer__copy">{{ include('partials/_maker_credit.html.twig') }}</p>
         </div>
     </footer>
 {% endblock %}
