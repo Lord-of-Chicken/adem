@@ -93,6 +93,7 @@
             <div class="lang-dropdown">
                 <button class="lang-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-label="{{ 'lang.choose'|trans }}">
                     {% if app.request.locale == 'fr' %}{{ include('_partials/flags/fr.svg.twig') }}{% elseif app.request.locale == 'nl' %}{{ include('_partials/flags/nl.svg.twig') }}{% else %}{{ include('_partials/flags/gb.svg.twig') }}{% endif %}
+                    <span class="lang-dropdown__code">{{ app.request.locale|upper }}</span>
                     <svg class="lang-dropdown__arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
                 <div class="lang-dropdown__menu" hidden>

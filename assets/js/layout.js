@@ -98,12 +98,31 @@ document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') closeLangDropdowns();
 });
 
+// Soulignement des titres : peint quand le titre entre à l'écran (voir .js-reveal dans ruelle.css).
+let titleObserver = null;
+
+function initTitleReveal() {
+    if (!('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('js-reveal');
+    titleObserver?.disconnect();
+    titleObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-inview');
+            titleObserver.unobserve(entry.target);
+        });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.section__title--tag:not(.is-inview)').forEach((el) => titleObserver.observe(el));
+}
+
 // turbo:load fires on both initial load and Turbo navigations
 document.addEventListener('turbo:load', initLayout);
+document.addEventListener('turbo:load', initTitleReveal);
 document.addEventListener('turbo:load', initFlashes);
 
 // Fallback if Turbo is absent
 if (typeof Turbo === 'undefined') {
     document.addEventListener('DOMContentLoaded', initLayout);
     document.addEventListener('DOMContentLoaded', initFlashes);
+    document.addEventListener('DOMContentLoaded', initTitleReveal);
 }

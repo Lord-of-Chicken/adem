@@ -35,7 +35,7 @@ html {
 }
 
 html {
-    background-color: #ffd700;
+    background-color: #1e1e24; /* même gris béton que la page (rebond de défilement iOS) */
 }
 
 body {
@@ -69,7 +69,10 @@ body.page-street {
     font-size: 1rem;
     line-height: 1.55;
     color: var(--paper);
-    background: var(--concrete);
+    /* Béton à grain : bruit SVG très léger par-dessus le gris de fond. */
+    background:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"),
+        var(--concrete);
     min-height: 100vh;
     position: relative;
 }
@@ -231,7 +234,7 @@ body.page-street {
     z-index: 999;
     background: var(--paper);
     background-image: url('../img/Pattern/wall-surface-texture.jpg');
-    background-size: 70%;
+    background-size: 640px auto; /* taille fixe : les briques gardent la même échelle sur tous les écrans */
     background-repeat: repeat;
     color: var(--ink);
     border-bottom: none;
@@ -368,33 +371,31 @@ body.page-street {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: transparent;
-    border: none;
-    padding: 0.2rem;
-    cursor: pointer;
-    font-size: 2.6rem;
-    line-height: 1;
-    filter: drop-shadow(0 0 4px rgba(255,255,255,1))
-            drop-shadow(0 0 10px rgba(255,255,255,1))
-            drop-shadow(0 0 20px rgba(255,255,255,0.8))
-            drop-shadow(0 0 35px rgba(255,255,255,0.5));
-    transition: filter 0.2s ease;
+    gap: 0.4rem;
+    min-height: 2rem;
+    padding: 0.3rem 0.6rem;
+    background: var(--paper);
     color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
 .lang-dropdown__toggle:hover,
 .lang-dropdown__toggle[aria-expanded="true"] {
-    filter: drop-shadow(0 0 6px rgba(255,255,255,1))
-            drop-shadow(0 0 14px rgba(255,255,255,1))
-            drop-shadow(0 0 28px rgba(255,255,255,0.9))
-            drop-shadow(0 0 50px rgba(255,255,255,0.7));
-    transform: none;
-    background: transparent;
-    opacity: 1;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+    background: var(--spray-yellow);
 }
 
 .lang-dropdown__arrow {
-    display: none;
+    transition: transform 0.15s ease;
 }
 
 .lang-dropdown__toggle[aria-expanded="true"] .lang-dropdown__arrow {
@@ -659,19 +660,6 @@ body.mobile-menu-open {
         transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
     }
 
-    .site-nav::before {
-        content: "NAVIGATION";
-        display: block;
-        font-family: var(--font-display);
-        font-size: 0.58rem;
-        letter-spacing: 0.2em;
-        color: var(--ink);
-        opacity: 0.4;
-        text-align: center;
-        padding-bottom: 0.65rem;
-        border-bottom: 2px dashed rgba(0, 0, 0, 0.15);
-    }
-
     .site-nav--open {
         opacity: 1;
         visibility: visible;
@@ -712,11 +700,9 @@ body.mobile-menu-open {
         transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
-    .site-nav > .site-nav__link:nth-child(4n+1) { background: var(--spray-cyan); }
-    .site-nav > .site-nav__link:nth-child(4n+2) { background: var(--spray-lime); }
-    .site-nav > .site-nav__link:nth-child(4n+3) { background: var(--spray-yellow); }
-    .site-nav > .site-nav__link:nth-child(4n)   { background: var(--spray-magenta); }
-    .site-nav > .site-nav__link--active         { background: var(--spray-yellow); border-width: 3px; }
+    /* Une seule couleur pour les liens ; le jaune est réservé à la page active. */
+    .site-nav > .site-nav__link         { background: var(--spray-cyan); }
+    .site-nav > .site-nav__link--active { background: var(--spray-yellow); border-width: 3px; }
 
     .site-header__account--mobile .site-nav__link {
         justify-content: flex-start;
@@ -733,6 +719,9 @@ body.mobile-menu-open {
     .site-nav .site-nav__link:hover {
         transform: translate(-2px, -2px);
         box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .site-nav > .site-nav__link:not(.site-nav__link--active):hover {
         background: var(--spray-lime);
     }
 
@@ -773,7 +762,6 @@ body.mobile-menu-open {
     position: relative;
     z-index: 1;
     padding-bottom: 3rem;
-    perspective: 1400px;
 }
 
 
@@ -853,7 +841,6 @@ body.mobile-menu-open {
     -webkit-text-fill-color: transparent;
     background-clip: text;
     filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.85));
-    animation: tag-skew 4s ease-in-out infinite;
 }
 
 .hero__title {
@@ -930,9 +917,26 @@ body.mobile-menu-open {
         var(--ink) 8px
     );
     transform: skewX(-12deg);
+    transform-origin: left center;
     z-index: -1;
-    animation: drip 0.8s ease-out forwards;
-    transform-origin: top;
+}
+
+/* Le soulignement se peint quand le titre entre à l'écran (classe posée par layout.js).
+   Sans JavaScript, il reste simplement affiché. */
+.js-reveal .section__title--tag::after {
+    transform: skewX(-12deg) scaleX(0);
+}
+
+.js-reveal .section__title--tag.is-inview::after {
+    transform: skewX(-12deg) scaleX(1);
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js-reveal .section__title--tag::after {
+        transform: skewX(-12deg);
+        transition: none;
+    }
 }
 
 .section__title--vip {
@@ -1089,15 +1093,15 @@ body.mobile-menu-open {
 #don-libre,
 .section--newsletter,
 .section--contact {
+    /* Fond sur toute la largeur de l'écran (le contenu reste centré par .section__inner)
+       et un seul séparateur entre deux sections. */
+    max-width: none;
     background: linear-gradient(180deg, rgba(0, 232, 255, 0.06), transparent);
     border-top: 2px dashed var(--spray-cyan);
-    border-bottom: 2px dashed var(--spray-cyan);
 }
 
 .section--newsletter {
-    max-width: var(--max-width);
     padding-top: 2.25rem;
-    border-bottom: 0;
 }
 
 .section--contact {
@@ -1176,21 +1180,31 @@ body.mobile-menu-open {
     border: var(--outline);
     padding: 1.35rem 1.4rem 1.5rem;
     box-shadow: 8px 8px 0 var(--ink);
-    transform: rotate(calc(-1.2deg + var(--i, 0) * 1.4deg));
-    transform-style: preserve-3d;
-    transition: transform 0.14s ease-out, box-shadow 0.2s ease;
+    transform: rotate(var(--tilt, -1.2deg));
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease;
+}
+
+/* Autocollants collés à la main : chaque carte penche d'un angle différent,
+   et se redresse au survol ou pendant la saisie. */
+.card--sticker:nth-child(3n+2) { --tilt: 0.8deg; }
+.card--sticker:nth-child(3n)   { --tilt: -0.5deg; }
+.card--sticker.card--center    { --tilt: 0.6deg; }
+
+.card--sticker:hover,
+.card--sticker:focus-within {
+    transform: rotate(0deg);
 }
 
 .card--sticker::before {
     content: "";
     position: absolute;
-    top: -6px;
+    top: -11px;
     left: 50%;
-    width: 52px;
-    height: 18px;
-    margin-left: -26px;
-    background: rgba(255, 255, 255, 0.35);
-    border: 1px solid rgba(0, 0, 0, 0.12);
+    width: 76px;
+    height: 22px;
+    margin-left: -38px;
+    background: rgba(255, 230, 0, 0.62); /* ruban adhésif jaune translucide */
+    border: 1px solid rgba(0, 0, 0, 0.18);
     transform: rotate(-3deg);
     pointer-events: none;
 }
@@ -1232,8 +1246,25 @@ body.mobile-menu-open {
     letter-spacing: 0.02em;
 }
 
-.card__title:first-child {
+.card__title:first-child,
+.card__badge + .card__title {
     margin-top: 0;
+}
+
+/* Badge de l'offre mise en avant (une seule carte) */
+.card__badge {
+    position: absolute;
+    top: -0.9rem;
+    right: 0.9rem;
+    padding: 0.2rem 0.6rem;
+    font-family: var(--font-marker);
+    font-size: 0.95rem;
+    line-height: 1.2;
+    color: var(--ink);
+    background: var(--spray-lime);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: rotate(3deg);
 }
 
 .card__price {
@@ -1413,27 +1444,37 @@ body.mobile-menu-open {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
-    border: 2px solid var(--spray-cyan);
-    border-radius: 50%;
-    background: var(--ink);
-    color: var(--paper);
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: var(--spray-yellow);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1;
     cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: var(--outline);
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .qty-btn:hover:not(:disabled) {
-    background: var(--spray-cyan);
-    color: var(--ink);
-    transform: scale(1.1);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.qty-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
 }
 
 .qty-btn:disabled {
-    opacity: 0.3;
+    background: transparent;
+    border-style: dashed;
+    box-shadow: none;
+    opacity: 0.45;
     cursor: not-allowed;
-    border-color: var(--muted);
 }
 
 /* (qty-display, qty-number, qty-label consolidated above) */
@@ -1446,11 +1487,6 @@ body.mobile-menu-open {
 
 /* Responsive pour les contrôles de quantité */
 @media (max-width: 480px) {
-    .qty-btn {
-        width: 28px;
-        height: 28px;
-    }
-    
     .qty-display {
         min-width: 50px;
     }
@@ -1512,17 +1548,17 @@ body.mobile-menu-open {
 }
 
 .gallery-item {
-    background: linear-gradient(135deg, var(--concrete-light), var(--concrete));
-    border-radius: 16px;
+    /* Même langage que les photos du carrousel : angles droits, bordure encre, ombre dure. */
+    background: var(--concrete);
     overflow: hidden;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-    border: 2px solid rgba(0, 232, 255, 0.3);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 4px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .gallery-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 24px rgba(0, 232, 255, 0.4);
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--spray-magenta);
 }
 
 .gallery-item img {
@@ -1740,11 +1776,11 @@ body.mobile-menu-open {
     justify-content: center;
     width: 64px;
     height: 64px;
-    background: var(--concrete-light);
-    color: var(--paper);
-    border: 2.5px solid var(--spray-cyan);
-    border-radius: 50%;
-    box-shadow: 4px 4px 0 var(--spray-cyan), 0 8px 24px rgba(0, 232, 255, 0.2);
+    background: var(--spray-lime);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 0;
+    box-shadow: 4px 4px 0 var(--ink);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     text-decoration: none;
@@ -1753,7 +1789,7 @@ body.mobile-menu-open {
 
 .cart-fab:hover {
     transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--spray-cyan), 0 12px 32px rgba(0, 232, 255, 0.3);
+    box-shadow: 6px 6px 0 var(--ink);
 }
 
 .cart-fab--hidden {
@@ -2410,6 +2446,15 @@ textarea.form__input {
     border-radius: 0;
     cursor: pointer;
     text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* État enfoncé : le bouton descend dans son ombre. */
+.btn--primary:active,
+.btn--secondary:active,
+.btn--red:active {
+    transform: translate(4px, 4px);
+    box-shadow: 2px 2px 0 var(--ink);
 }
 
 .btn--primary {
@@ -3323,8 +3368,8 @@ dialog.cart-success-modal::backdrop {
 }
 
 .press-card__favicon {
-    width: 4px;
-    height: 4px;
+    width: 48px;
+    height: 48px;
     object-fit: contain;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
@@ -3375,7 +3420,7 @@ dialog.cart-success-modal::backdrop {
 }
 
 .press-card__title {
-    font-size: 1.8rem;
+    font-size: 1.15rem;
     font-weight: 700;
     line-height: 1.35;
     margin: 0;
@@ -3388,7 +3433,7 @@ dialog.cart-success-modal::backdrop {
     gap: 0.35rem;
     margin-top: auto;
     padding-top: 1rem;
-    font-size: 1.5rem;
+    font-size: 0.95rem;
     font-weight: 700;
     color: var(--ink);
     text-decoration: underline;

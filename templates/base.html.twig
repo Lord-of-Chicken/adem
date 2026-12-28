@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffd700">
+    <meta name="theme-color" content="#1e1e24">
     <title>{% block title %}{{ site_brand.title }}{% endblock %}</title>
     <meta name="description" content="{% block meta_description %}{{ 'site.default_description'|trans }}{% endblock %}">
     <meta name="robots" content="{% block meta_robots %}index, follow{% endblock %}">
@@ -69,6 +69,8 @@
       });
     </script>
     {% endif %}
+    {# Soulignement des titres peint à l'entrée dans l'écran : la classe est posée avant le premier rendu (voir layout.js). #}
+    <script>if ('IntersectionObserver' in window) document.documentElement.classList.add('js-reveal');</script>
     {% include '_partials/critical_css.html.twig' %}
     <link rel="stylesheet" href="{{ asset('styles/ruelle.css') }}">
     {% block importmap %}{{ importmap('app') }}{% endblock %}
