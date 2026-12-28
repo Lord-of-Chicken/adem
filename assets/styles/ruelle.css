@@ -1560,10 +1560,23 @@ body.mobile-menu-open {
 }
 
 /* Swiper media carousel — Street Gallery */
+/* Accueil : le carrousel prend toute la largeur de l'écran et ses bords fondent en
+   transparence, au lieu d'être tranchés net par la colonne de 1100 px. */
+#medias {
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+#medias .section__inner {
+    max-width: none;
+}
+
 .media-swiper {
     overflow: hidden;
-    padding: 0.5rem 1rem 3.5rem;
-    --swiper-navigation-sides-offset: 0.5rem;
+    padding: 0.5rem 0 4.75rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
 }
 
 .media-swiper .swiper-wrapper {
@@ -1576,12 +1589,16 @@ body.mobile-menu-open {
     display: flex;
     align-items: center;
     justify-content: center;
-    filter: brightness(0.55) saturate(0.65);
-    transition: filter 0.4s ease;
 }
 
-.media-swiper .swiper-slide-active {
-    filter: brightness(1) saturate(1.05);
+/* Un seul assombrissement des photos latérales : l'ombre de Swiper, allégée
+   (l'ancien filtre luminosité/saturation s'y ajoutait et rendait les photos boueuses). */
+.media-swiper .swiper-slide-shadow-left {
+    background-image: linear-gradient(270deg, rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.12));
+}
+
+.media-swiper .swiper-slide-shadow-right {
+    background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.12));
 }
 
 .media-swiper .swiper-slide img {
@@ -1589,53 +1606,63 @@ body.mobile-menu-open {
     height: 100%;
     object-fit: cover;
     border: 4px solid var(--ink);
-    box-shadow: 6px 6px 0 var(--ink);
     display: block;
     cursor: zoom-in;
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* Ombre dure réservée à la photo centrale : sur une photo inclinée elle
+   devenait une tranche noire d'un seul côté. */
 .media-swiper .swiper-slide-active img {
     border-color: var(--spray-magenta);
     box-shadow: 6px 6px 0 var(--spray-magenta);
 }
 
-/* Navigation */
+/* Navigation : étiquettes jaunes carrées (comme la visionneuse), sous les photos */
 .media-swiper .swiper-button-next,
 .media-swiper .swiper-button-prev {
-    width: 50px;
-    height: 50px;
-    background: linear-gradient(135deg, var(--ink), var(--concrete));
-    color: var(--paper);
-    border: 3px solid var(--spray-cyan);
-    border-radius: 50%;
-    box-shadow: 0 4px 16px rgba(0, 232, 255, 0.3);
-    backdrop-filter: blur(10px);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    top: auto;
+    bottom: 0.6rem;
+    margin-top: 0;
+    width: 44px;
+    height: 44px;
+    background: var(--spray-yellow);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 0;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.media-swiper .swiper-button-next::after,
-.media-swiper .swiper-button-prev::after {
-    font-size: 1rem;
-    font-weight: 900;
-    color: var(--paper);
+.media-swiper .swiper-button-prev {
+    left: calc(50% - 124px);
+    right: auto;
+}
+
+.media-swiper .swiper-button-next {
+    right: calc(50% - 124px);
+    left: auto;
+}
+
+.media-swiper .swiper-navigation-icon {
+    width: 16px;
+    height: 16px;
 }
 
 .media-swiper .swiper-button-next:hover,
 .media-swiper .swiper-button-prev:hover {
-    background: linear-gradient(135deg, var(--spray-cyan), var(--spray-magenta));
-    color: var(--ink);
-    transform: scale(1.15);
-    box-shadow: 0 8px 24px rgba(0, 232, 255, 0.5);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
 }
 
-.media-swiper .swiper-button-next:hover::after,
-.media-swiper .swiper-button-prev:hover::after {
-    color: var(--ink);
+.media-swiper .swiper-button-next:active,
+.media-swiper .swiper-button-prev:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink);
 }
 
 .media-swiper .swiper-pagination {
-    bottom: 12px;
+    bottom: 1.6rem;
 }
 
 .media-swiper .swiper-pagination-bullet {
@@ -1644,31 +1671,24 @@ body.mobile-menu-open {
     background: var(--paper);
     opacity: 0.35;
     border-radius: 0;
-    transition: all 0.25s ease;
 }
 
-.media-swiper .swiper-pagination-bullet-active {
+/* Point actif élargi par mise à l'échelle : la largeur reste fixe, sinon le calcul
+   de centrage des « points dynamiques » de Swiper se décale. */
+.media-swiper .swiper-pagination-bullets-dynamic .swiper-pagination-bullet-active {
     background: var(--spray-cyan);
     opacity: 1;
-    width: 24px;
-    border-radius: 4px;
+    transform: scale(1) scaleX(2.2);
 }
 
 @media (max-width: 768px) {
     .media-swiper {
-        padding: 0.25rem 0.25rem 2.5rem;
+        padding: 0.25rem 0 4.75rem;
     }
 
     .media-swiper .swiper-slide {
         width: 240px;
         height: 240px;
-    }
-
-    .media-swiper .swiper-button-next,
-    .media-swiper .swiper-button-prev {
-        width: 38px;
-        height: 38px;
-        --swiper-navigation-sides-offset: 0.25rem;
     }
 }
 
@@ -1775,6 +1795,23 @@ body.mobile-menu-open {
 
 .lightbox--open {
     display: flex;
+}
+
+/* Fondu de sortie (150 ms) avant le masquage */
+.lightbox--closing {
+    animation: lightboxOut 0.15s ease forwards;
+}
+
+@keyframes lightboxOut {
+    to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lightbox,
+    .lightbox--closing,
+    .lightbox__img {
+        animation: none;
+    }
 }
 
 @keyframes lightboxIn {
@@ -3190,18 +3227,6 @@ dialog.cart-success-modal::backdrop {
     font-size: 1.15rem;
     color: var(--muted);
     margin: 0;
-}
-
-/* ── Swiper pagination — larger bullets on mobile ─────────────────────── */
-@media (max-width: 768px) {
-    .media-swiper .swiper-pagination-bullet {
-        width: 12px;
-        height: 12px;
-    }
-
-    .media-swiper .swiper-pagination-bullet-active {
-        width: 32px;
-    }
 }
 
 /* ── Press page ─────────────────────────────────────────────────────── */
