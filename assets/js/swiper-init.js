@@ -26,9 +26,12 @@ import { Navigation, Pagination, EffectCoverflow, Keyboard, A11y, Autoplay } fro
         const slides = swiperElement.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)');
         const slideCount = slides.length;
 
+        // Respecte le réglage système « réduire les animations » : pas de défilement automatique.
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
         swiperInstance = new Swiper('.media-swiper', {
             modules: [Navigation, Pagination, EffectCoverflow, Keyboard, A11y, Autoplay],
-            autoplay: { delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true },
+            autoplay: reduceMotion ? false : { delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true },
             effect: 'coverflow',
             grabCursor: true,
             centeredSlides: true,
@@ -87,7 +90,7 @@ import { Navigation, Pagination, EffectCoverflow, Keyboard, A11y, Autoplay } fro
         const hide = () => {
             lightbox.classList.remove('lightbox--open');
             document.body.classList.remove('mobile-menu-open');
-            swiper.autoplay?.start();
+            if (swiper.params.autoplay?.enabled) swiper.autoplay.start();
         };
 
         swiperEl.addEventListener('click', (e) => {
