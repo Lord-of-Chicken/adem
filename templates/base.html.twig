@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffd700">
+    <meta name="theme-color" content="#1e1e24">
     <title>{% block title %}{{ site_brand.title }}{% endblock %}</title>
     <meta name="description" content="{% block meta_description %}{{ 'site.default_description'|trans }}{% endblock %}">
     <meta name="robots" content="{% block meta_robots %}index, follow{% endblock %}">
@@ -42,9 +42,9 @@
     <link rel="alternate" hreflang="x-default" href="{{ url(app.current_route, _route_params|merge({'_locale': 'fr'})) }}">
     {% endif %}
     {% block head %}{% endblock %}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Permanent+Marker&family=Rubik:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    {# Polices hébergées sur le site ; celle du grand titre est préchargée pour éviter le changement de forme à l'arrivée. #}
+    <link rel="preload" href="{{ asset('fonts/permanent-marker-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ asset('styles/fonts.css') }}">
     <link rel="preload" href="{{ asset('vendor/swiper/swiper-bundle.min.css') }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="{{ asset('vendor/swiper/swiper-bundle.min.css') }}"></noscript>
     {# Turbo 8 : préchargement au survol désactivé (comportement identique à Turbo 7). #}
@@ -69,6 +69,8 @@
       });
     </script>
     {% endif %}
+    {# Soulignement des titres peint à l'entrée dans l'écran : la classe est posée avant le premier rendu (voir layout.js). #}
+    <script>if ('IntersectionObserver' in window) document.documentElement.classList.add('js-reveal');</script>
     {% include '_partials/critical_css.html.twig' %}
     <link rel="stylesheet" href="{{ asset('styles/ruelle.css') }}">
     {% block importmap %}{{ importmap('app') }}{% endblock %}

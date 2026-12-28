@@ -11,7 +11,11 @@
     <div class="site-header__inner">
         <a href="{{ path('app_home') }}" class="site-brand" data-turbo="false" aria-label="{{ site_brand.title }}">
             {% if logoAsset %}
-                <img class="site-brand__logo" src="{{ asset(logoAsset) }}" alt="" width="128" height="128" fetchpriority="high" decoding="async">
+                {#- Version WebP (9 fois plus légère) avec le PNG en repli pour les vieux navigateurs. -#}
+                <picture>
+                    <source srcset="{{ asset(logoAsset|replace({'.png': '.webp'})) }}" type="image/webp">
+                    <img class="site-brand__logo" src="{{ asset(logoAsset) }}" alt="" width="128" height="128" fetchpriority="high" decoding="async">
+                </picture>
             {% endif %}
         </a>
 
@@ -51,11 +55,12 @@
                 {% if isAuthenticated %}
                     <a href="{{ profileUrl }}" class="site-nav__link">{{ 'profile.title'|trans }}</a>
                 {% else %}
-                    <a href="{{ loginUrl }}" class="site-nav__link" aria-label="{{ 'nav.login'|trans }}">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <a href="{{ loginUrl }}" class="site-nav__link">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                             <circle cx="12" cy="7" r="4"></circle>
                         </svg>
+                        {{ 'nav.login'|trans }}
                     </a>
                 {% endif %}
             </div>
@@ -92,6 +97,7 @@
             <div class="lang-dropdown">
                 <button class="lang-dropdown__toggle" aria-expanded="false" aria-haspopup="true" aria-label="{{ 'lang.choose'|trans }}">
                     {% if app.request.locale == 'fr' %}{{ include('_partials/flags/fr.svg.twig') }}{% elseif app.request.locale == 'nl' %}{{ include('_partials/flags/nl.svg.twig') }}{% else %}{{ include('_partials/flags/gb.svg.twig') }}{% endif %}
+                    <span class="lang-dropdown__code">{{ app.request.locale|upper }}</span>
                     <svg class="lang-dropdown__arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
                 <div class="lang-dropdown__menu" hidden>

@@ -26,9 +26,12 @@ import { Navigation, Pagination, EffectCoverflow, Keyboard, A11y, Autoplay } fro
         const slides = swiperElement.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)');
         const slideCount = slides.length;
 
+        // Respecte le réglage système « réduire les animations » : pas de défilement automatique.
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
         swiperInstance = new Swiper('.media-swiper', {
             modules: [Navigation, Pagination, EffectCoverflow, Keyboard, A11y, Autoplay],
-            autoplay: { delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true },
+            autoplay: reduceMotion ? false : { delay: 5000, disableOnInteraction: true, pauseOnMouseEnter: true },
             effect: 'coverflow',
             grabCursor: true,
             centeredSlides: true,
@@ -74,8 +77,16 @@ import { Navigation, Pagination, EffectCoverflow, Keyboard, A11y, Autoplay } fro
         const counter = lightbox.querySelector('.lightbox__counter');
         let currentIndex = 0;
 
+        let closeTimer = null;
+
         const show = (index) => {
+            clearTimeout(closeTimer);
+            lightbox.classList.remove('lightbox--closing');
             currentIndex = (index + images.length) % images.length;
+            // Rejoue le fondu d'entrée de l'image à chaque photo (pas seulement à l'ouverture).
+            img.style.animation = 'none';
+            void img.offsetWidth;
+            img.style.animation = '';
             img.src = images[currentIndex].src;
             img.alt = images[currentIndex].alt;
             counter.textContent = `${currentIndex + 1} / ${images.length}`;
@@ -85,9 +96,15 @@ import { Navigation, Pagination, EffectCoverflow, Keyboard, A11y, Autoplay } fro
         };
 
         const hide = () => {
-            lightbox.classList.remove('lightbox--open');
+            if (!lightbox.classList.contains('lightbox--open')) return;
+            // Fondu de sortie, puis masquage.
+            lightbox.classList.add('lightbox--closing');
+            clearTimeout(closeTimer);
+            closeTimer = setTimeout(() => {
+                lightbox.classList.remove('lightbox--open', 'lightbox--closing');
+            }, 160);
             document.body.classList.remove('mobile-menu-open');
-            swiper.autoplay?.start();
+            // Pas de relance du défilement : il s'arrête à la première interaction.
         };
 
         swiperEl.addEventListener('click', (e) => {
