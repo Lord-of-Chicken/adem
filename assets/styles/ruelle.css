@@ -319,7 +319,10 @@ body.page-street {
 
 .site-nav {
     display: flex;
-    flex-wrap: nowrap;
+    /* Filet de sécurité : si les libellés sont trop longs (néerlandais, compte connecté),
+       les liens passent sur deux lignes au lieu de pousser le panier hors de l'écran. */
+    flex-wrap: wrap;
+    min-width: 0;
     align-items: center;
     gap: 0.5rem 0.75rem;
     flex: 1;
